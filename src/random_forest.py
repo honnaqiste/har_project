@@ -1,4 +1,4 @@
-# best acc : 
+# best acc : 94.20%
 from pathlib import Path
 import sys
 

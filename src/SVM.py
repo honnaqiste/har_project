@@ -1,4 +1,4 @@
-# best acc : 
+# best acc :
 from pathlib import Path
 import sys
 
@@ -8,6 +8,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -73,6 +74,53 @@ def main(data_dir=DATA_DIR):
     print(confusion_matrix(
         y_test, y_pred, labels=model.classes_
     ))
+
+    # 6. 特征重要性分析
+    # 读取特征名称（features.txt 位于 data/ 下）
+    features = pd.read_csv(
+        Path(data_dir).parent / "features.txt",
+        sep=r"\s+",
+        header=None,
+        names=["feature_id", "feature_name"]
+    )
+
+    print("\nCalculating permutation importance...")
+
+    result = permutation_importance(
+        model,
+        X_train,
+        y_train,
+        scoring="accuracy",
+        n_repeats=5,
+        random_state=42,
+        n_jobs=-1
+    )
+
+    # 整理特征重要性
+    features["importance_mean"] = result.importances_mean
+    features["importance_std"] = result.importances_std
+
+    features = features.sort_values(
+        "importance_mean",
+        ascending=False
+    )
+
+    # 输出前20个重要特征
+    print("\nTop 20 features:")
+    print(features.head(20).to_string(index=False))
+
+    # 保存完整特征重要性结果
+    output_dir = (
+        Path(__file__).resolve().parent.parent
+        / "experiments"
+        / "SVM"
+    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    features.to_csv(
+        output_dir / "svm_feature_importance.csv",
+        index=False
+    )
 
 
 if __name__ == "__main__":
