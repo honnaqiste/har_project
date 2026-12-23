@@ -1,0 +1,2 @@
+﻿python,platform,cpu,numpy,pandas,scipy,scikit-learn,lightgbm,matplotlib,threadpoolctl
+3.13.2,Windows-11-10.0.26300-SP0,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",2.4.6,3.1.2,1.18.1,1.10.0,4.7.0,3.10.9,3.8.0

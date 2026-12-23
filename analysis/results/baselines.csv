@@ -1,0 +1,6 @@
+﻿model,reported_pct,matrix_matches,accuracy,macro_f1,errors,sit_stand,dynamic,cross
+SVM,95.96,True,0.9596199525,0.9595564087,119,77,40,2
+logistic_regression,95.62,False,0.9541907024,0.953606319,135,70,59,4
+LightGBM,95.35,True,0.9535120461,0.9530906074,137,70,64,3
+random_forest,94.2,False,0.9423142178,0.9399112017,170,61,109,0
+KNN,90.53,True,0.9053274516,0.9008036231,279,114,154,2
