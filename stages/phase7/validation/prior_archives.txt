@@ -1,0 +1,11 @@
+../HAR23-phase3.zip: OK
+../HAR23-phase4-lite.zip: OK
+../HAR23-phase4.zip: OK
+../HAR23-phase5-lite.zip: OK
+../HAR23-phase5.zip: OK
+../HAR23-phase6-lite.zip: OK
+../HAR23-phase6.zip: OK
+../phase3/SHA256SUMS: OK
+../phase4/SHA256SUMS: OK
+../phase5/SHA256SUMS: OK
+../phase6/SHA256SUMS: OK

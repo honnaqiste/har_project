@@ -1,0 +1,12 @@
+> tests/test_phase7.py
+test_bridge (__main__.Contract.test_bridge) ... ok
+test_column_map (__main__.Contract.test_column_map) ... ok
+test_invariance (__main__.Contract.test_invariance) ... ok
+test_prediction (__main__.Contract.test_prediction) ... ok
+test_regroup (__main__.Contract.test_regroup) ... ok
+test_window (__main__.Contract.test_window) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.860s
+
+OK

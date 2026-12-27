@@ -1,0 +1,80 @@
+{
+  "track": "bridge",
+  "selection": {
+    "0": {
+      "Nested": "TiltSplitSharp",
+      "OldNested": "OldGuard3",
+      "Compact": "QuietSoft"
+    },
+    "1": {
+      "Nested": "EvenThin",
+      "OldNested": "OldThin",
+      "Compact": "QuietSoft"
+    },
+    "2": {
+      "Nested": "SoftQuietSharp",
+      "OldNested": "OldThin",
+      "Compact": "HybridQuietHard"
+    },
+    "3": {
+      "Nested": "HeavyThin",
+      "OldNested": "OldSoft",
+      "Compact": "HybridSplitSoft"
+    },
+    "4": {
+      "Nested": "HalfSharp",
+      "OldNested": "OldGuard3",
+      "Compact": "Octet"
+    },
+    "5": {
+      "Nested": "MeanGate",
+      "OldNested": "OldSoft",
+      "Compact": "HybridQuietSoft"
+    }
+  },
+  "Fixed": [
+    "SplitHard",
+    "QuietHard",
+    "HybridSplitHard",
+    "HybridQuietSoft"
+  ],
+  "candidates": 182,
+  "digest": {
+    "EXPLORATION.md": "754698e31b654af8d2333cc44b0ae319b716eb5b5544d1b86f92c7e94777d0af",
+    "PROTOCOL.md": "2f9c1eac09c63c92a614cebddaf63e8bdedd85d4dfa2d45d24b7b3a0543e9168",
+    "inputs/plan.sha256": "7b07cb90829e6f003321d949cb2e2420a0deed09006945675d0ee9391e0c2dfc",
+    "inputs/subject_folds.csv": "265c49473b0cc21e89ef89e88eedb8c57856e8c774684f30fdabb62e99769229",
+    "results/bridge_inner.csv": "016f3bd3453269d10022e250d0d0679ebcf17a643270cc0b76426592e30e742a",
+    "src/alternate.py": "d77d51cfff52b17c324e948dc501af14964d2468f61b8a91de5784473ce45c93",
+    "src/augment.py": "71430310f459bff87b0f16695eb40d885cb0cdb02695f50852b44c0023108efa",
+    "src/baseline.py": "774d5c5dbd57e23a921b68286ae59b6f22618a45cfe6310467f10a15d104603d",
+    "src/core.py": "3f6f9b4b4b7684227f040065a295c1f75c5c1a17ab1b86df115293d5e5b9c6ec",
+    "src/coupling.py": "a089eed66e5c7aecfbd414f3122d7c20ce2a321d3ea6fe98aa18630ab330995f",
+    "src/data.py": "1ab62b43bc6e6eccf34c3ed085239c659960c7ba92183b32deda3ca2bb23f5c6",
+    "src/delta.py": "82dcf2bd2fd8e31554f03cdcc4fadf2342a6b64a69babe62b466f864c4b7dfd4",
+    "src/domain.py": "3666901b1b75dec3de1952620065ff5130f6d142d2dad6411599f005f228960d",
+    "src/extras.py": "d8ddd4fe34c5babaa4ccd74bff68e4fd7a38d9d618c4751c49c4ebf23a7d73b6",
+    "src/features.py": "a434c67ba93ca8f72c16d7a8305f743a58db3c2b54e67abe89bb3f8a8af5b814",
+    "src/first.py": "bb1fc4946cac78f4615d61502a0787ad8ef569a1779874563e931eb3ab4b42d0",
+    "src/metric.py": "2977254d378be3f8e563ee2238a50680b714c1398a61bd8c8555e733f8b8ae02",
+    "src/micro.py": "772f2795297b45b51e7f36fff58aa31022a44179b03360534bcad96eacac9de9",
+    "src/mkl.py": "ae1841c2db49551dad14320346d8de8ded141c5e30d06caec46e1f5fed9e78aa",
+    "src/plain.py": "3dd079b7a8034904f7255412469556fedcf0b1b62cb6f1bee6872fbf71a786a2",
+    "src/predict.py": "46b7ddf106093a2b6b20fba8232459dc72a81a5830d98d277483b05f78cfd5fa",
+    "src/prepare.py": "5496c0c72a177859ad210bfbda3bfb9c8a3c5835b674dbc4be2fa32376eef242",
+    "src/qflat.py": "8cac033d593ea501be8beb0181fd2e0720684f7eac8c49989eea3cb919516b20",
+    "src/regular.py": "c87b1acb688021b300392a7d5f95a397fb3c92001c5556915dc72668ae201061",
+    "src/repeat.py": "cb0b36d0e172eef1f2dfec52117f3a8dc2656d59785fb6e16f0edd3385bdd49e",
+    "src/resample.py": "1fb3ac1b54a89a35db8231ff0ffdb8eb44b5001f87bfb90daba19ee99a13e1c7",
+    "src/scales.py": "440131ac1d31371c5485324ea95964d9d46edfcfee89ebe745f53acf287a3d13",
+    "src/screen.py": "a6a2785541519cb15cfa344ac2e33c0ec81810add6558fb6881139eb83f2ef35",
+    "src/selection.py": "4a0ea4d33473aab5ab08a33ae65de618af40e8c2f864249fac070c4a41e9058f",
+    "src/serve.py": "4e4aad0afe2dd72e2cc5947691001568722ee3a23f5f2a32e67a0d98c6d520be",
+    "src/shift.py": "1555112962ad34ed9057b57c1f640facdc0f725010e1450c902eb3ed858e22b7",
+    "src/single.py": "2403dba24045e447f7c922652d1562e04fa09334cbc18d6e21621463cb84a53d",
+    "src/spectrum.py": "00ab1dff5dd92736063090baba66a208938c946112139c931d21fa9e03bbee37",
+    "src/system6.py": "bd1daeb0ce3acf79c6aa9d0e85bcff775340a340f5a5b09669c07b9cba4d3e5b",
+    "src/third.py": "69a1d17a3f4aba44344887fa582a5955ea5ce701ea6d5f0eb7d3272f7c59113a",
+    "src/tune.py": "9abfe3309d574c82f6315be8bd747e739d794b31452bfcf8347bd684e4c153a4"
+  }
+}

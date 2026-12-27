@@ -1,0 +1,5 @@
+track,split,n,ncol,max_delta,recovery,agreement,max_score_difference
+raw3,train,6191,561,0.0,1.4210854715202004e-14,,
+raw3,test,2502,561,0.0,1.0658141036401503e-14,2502.0,0.0
+bridge,train,6752,561,0.0,1.0658141036401503e-14,,
+bridge,test,2690,561,0.0,1.0658141036401503e-14,2690.0,0.0

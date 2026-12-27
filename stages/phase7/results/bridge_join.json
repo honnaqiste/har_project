@@ -1,0 +1,14 @@
+{
+  "train": {
+    "same": 7072,
+    "discontinuous": 320,
+    "ambiguous": 0,
+    "kept": 6752
+  },
+  "test": {
+    "same": 2827,
+    "discontinuous": 137,
+    "ambiguous": 0,
+    "kept": 2690
+  }
+}
