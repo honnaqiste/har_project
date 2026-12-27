@@ -1,0 +1,4 @@
+inputs/*.csv -text
+inputs/plan.sha256 text eol=lf
+PROTOCOL.md text eol=lf
+*.npz binary

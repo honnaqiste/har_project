@@ -1,0 +1,9 @@
+inputs/*.zip
+**/inputs/*.zip
+**/models/
+**/cache/
+**/runs/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,7 @@
+cache/
+*.zip
+__pycache__/
+.venv/
+.ruff_cache/
+runs/
+*.pyc

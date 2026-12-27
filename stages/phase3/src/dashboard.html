@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAR 23 · 人体活动识别实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f43;font:15px/1.58 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,94vw);margin:auto}header{background:#112f43;color:white;padding:30px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:.02em}h2{font-size:19px;margin-bottom:8px}h3{font-size:16px}b{font-weight:650}.top,.line{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.18em;color:#85e3d0;margin-bottom:6px}.sub{color:#c6d6e0;margin-top:5px;font-size:14px}.switch{display:flex;flex-wrap:wrap;gap:4px;background:#e5ecef;border-radius:9px;padding:4px}.switch button{flex:auto}button,select,input{font:inherit;color:inherit;cursor:pointer}select,button{border:1px solid #c9d7da;border-radius:7px;background:white;padding:7px 12px}button:hover{border-color:#008578;color:#00685f}button.sel{background:#007668;color:white;border-color:#007668}header select{background:#234659;color:white;border-color:#4c7380}nav{display:flex;gap:16px;margin:17px 0;border-bottom:1px solid #cddbdd}nav button{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;padding:11px 15px;color:#4b6373;font-weight:600}nav button.sel{background:transparent;border-color:#007668;color:#006457}.card{background:white;padding:21px 24px;border:1px solid #d9e3e5;border-radius:12px;margin-bottom:15px;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:15px 0}.stats div{background:white;padding:13px 19px;border-radius:10px;border:1px solid #d9e3e5}.stats strong{display:block;font-size:clamp(23px,3vw,32px);color:#006d63;line-height:1.4}.stats div:last-child strong,.bad{color:#b8452c}small,.caption,label,footer{font-size:13.5px;color:#526c7d}.caption{margin:7px 0 2px}.g{display:grid;grid-template-columns:1fr 1fr;gap:15px}.hint{background:#e5f2ef;border-left:3px solid #1c9583;padding:11px 15px;border-radius:0 6px 6px 0;margin:12px 0;color:#144944}.bars{display:grid;gap:13px;margin:16px 0 14px}.row{display:grid;grid-template-columns:80px 1fr 68px;align-items:center;gap:8px;font-size:14px}.row span:last-child{text-align:right}.track{background:#e4ebee;display:flex;height:15px;overflow:hidden;border-radius:3px}.track i{background:#128478}.track .wrong{background:#d45636}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 11px}.key:first-child{margin-left:0}table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{text-align:right;border-bottom:1px solid #e3e9ed;padding:7px 6px;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#506b7c;font-weight:550}tr:last-child td{border-bottom:0}.scroll{overflow:auto;max-height:360px}.scroll thead{position:sticky;top:0;background:white}.highlight{background:#e7f5f2;color:#00665b;font-weight:600}footer{margin:10px 0 30px}a{color:#00695e}input[type=range]{accent-color:#007668;vertical-align:middle;max-width:175px}.v{display:flex;gap:8px;align-items:center;flex-wrap:wrap}svg{display:block;max-width:100%;max-height:300px;margin:8px auto}#body{min-height:530px}.smallgap{gap:8px}button:focus-visible,select:focus-visible{outline:3px solid #e5832f}summary{cursor:pointer}code{font-size:12px}
+@media(max-width:800px){.stats,.g{grid-template-columns:1fr 1fr;gap:9px}.g{grid-template-columns:1fr}.card{padding:16px;margin-bottom:10px}.stats div{padding:11px}nav{gap:0;justify-content:space-around}nav button{padding:10px 2px;font-size:14px}.line{gap:8px}.v{gap:5px}select{max-width:100%}button{padding:6px 9px}.row{grid-template-columns:69px 1fr 60px}.switch{width:100%}.stats strong{font-size:25px}}
+</style></head><body>
+<header><main class="top"><div><div class="eyebrow">HAR 23　 /　可靠性研究　 ·　 03</div><h1>手机能认准这次动作吗？</h1><p class="sub">严格 3 秒 · 561 维特征 · 六类活动 · 离线实验台</p></div><select id="split" aria-label="数据范围"><option value="cv">21 人留人验证　6,191 窗</option><option value="review">9 人历史复核　2,502 窗</option></select></main></header>
+<main><nav id="nav"></nav><div id="body"></div><footer>所有数值来自归档预测。小组之前已查看过 9 人数据，仅作历史复核。干净窗口步长 1.5 秒，相邻窗口存在重叠。<br>数据来源　<a href="https://doi.org/10.24432/C54G7M">UCI 341 · CC BY 4.0</a>　 /　<a href="https://github.com/honnaqiste/har_project/tree/24d1b1cac7c00d6570cec17a5f08ab8599708e2a">上游项目 24d1b1c</a></footer></main>
+<script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),lab=['','步行','上楼','下楼','静坐','站立','躺卧'],models=['SVM','LR','LGB','RF','KNN'],title=['模型融合','概率校准','暂缓判断','传感器扰动'],ratio=(v)=>Number.isFinite(v)?(100*v).toFixed(2)+'%':'—';
+const table=(headers,rows,em='')=>'<div class="scroll"><table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===em?'highlight':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const box=(s)=>'<article class="card">'+s+'</article>',note=s=>'<p class="caption">'+s+'</p>',hint=s=>'<div class="hint">'+s+'</div>',grid=(a,b)=>'<div class="g">'+box(a)+box(b)+'</div>',stats=(items)=>'<div class="stats">'+items.map(([t,n])=>'<div><small>'+t+'</small><strong>'+n+'</strong></div>').join('')+'</div>';
+const opt=(k,v,t)=>'<option value="'+k+'" '+(k==v?'selected':'')+'>'+t+'</option>',sel=(id,label,items,now)=>'<label>'+label+'　<select id="'+id+'">'+items.map(([k,t])=>opt(k,now,t)).join('')+'</select></label>';
+function bars(rows){return '<div class="bars">'+rows.map(([name,v,h=0,label=ratio(v)])=>'<div class="row"><span>'+name+'</span><div class="track"><i style="width:'+100*(v-h)+'%"></i><i class="wrong" style="width:'+100*h+'%"></i></div><span>'+label+'</span></div>').join('')+'</div>'}
+const buttons=(xs,active,att)=>xs.map(([key,t])=>'<button '+att+'="'+key+'" aria-pressed="'+active(key)+'" class="'+(active(key)?'sel':'')+'">'+t+'</button>').join('');
+let page=2,d,group='all',rule='Gap',goal=90,cut=0.5,selected=new Set(models),cal='Temp',scenario='rot30_Z+1',cl='Soft';
+function fusion(){
+ const name=models.filter(i=>selected.has(i)).join('+'),z=d.combos.find(a=>a.combo===name),ls=d.combos.slice().sort((a,b)=>b.subject_f1-a.subject_f1),svm=d.models[0];
+ return box('<div class="line"><h2>选择等权软投票成员</h2><div class="v">'+buttons(models.map(i=>[i,i]),v=>selected.has(v),'data-model')+'</div></div>'+note('点击模型加入或移除，至少保留一个。LGB 为 LightGBM，LR 为逻辑回归，RF 为随机森林。SVM 使用 OVR 判分转换的初始分数。'))+
+ stats([['全窗准确率',ratio(z.acc)],['逐人 Macro-F1',ratio(z.subject_f1)],['合并 Macro-F1',ratio(z.f1)],['错误窗口',z.errors]])+
+ grid('<h2>固定组合的逐人 F1</h2>'+note('从高到低排列。点击上方成员可定位组合。')+table(['成员','逐人 F1','错窗'],ls.map(a=>[a.combo,ratio(a.subject_f1),a.errors]),name),
+ '<h2>当前组合与分类基线</h2>'+bars([['当前组合',z.subject_f1],...d.models.filter(t=>['SVM','LGB','Hard','Soft','Stack','Chosen'].includes(t.model)).map(t=>[({Hard:'硬投票',Soft:'软投票',Chosen:'内层选组',Stack:'堆叠'})[t.model]||t.model,t.subject_f1])])+hint('相对线性 SVM，当前组合的错误数变化为 <b>'+(z.errors-svm.errors>0?'+':'')+(z.errors-svm.errors)+'</b> 窗。')+note('浏览 31 个子集属于事后分析。内层选组仅使用训练人员的折外结果来确定组合。'));
+}
+function calibration(){
+ const names={Soft:'原始均值',Temp:'温度缩放',Sigmoid:'逐类 Sigmoid',Iso:'逐类保序'},m=d.calibrators.find(t=>t.method===cal),a=d.cal.filter(t=>t.method===cal);
+ let svg='<svg viewBox="0 0 420 292" width="100%" role="img" aria-label="置信度与正确率分箱图">';
+ for(let j=0;j<=5;j++){let x=42+68*j,y=249-45*j;svg+='<path d="M42 '+y+'H382 M'+x+' 24V249" stroke="#d8e2e4"/><g text-anchor="middle" font-size="11" fill="#526c7d"><text x="'+x+'" y="266">'+20*j+'%</text><text x="20" y="'+(y+4)+'">'+20*j+'</text></g>'}
+ svg+='<path d="M42 249L382 24" stroke="#8196a2" stroke-dasharray="6 4"/><text x="45" y="14" font-size="12">实际正确率 %</text><text x="210" y="287" font-size="12" text-anchor="middle">平均置信度</text>';
+ for(let z of a)svg+='<circle cx="'+(42+340*z.confidence)+'" cy="'+(249-225*z.accuracy)+'" r="'+(4+Math.sqrt(z.n)/7)+'" fill="'+(z.accuracy>=z.confidence?'#008475':'#c3472e')+'" opacity=".84"><title>'+z.n+' 窗 · 置信度 '+ratio(z.confidence)+' · 准确率 '+ratio(z.accuracy)+'</title></circle>';
+ return box('<div class="line"><h2>模型给出的概率可信吗？</h2><div class="v">'+buttons(Object.entries(names),x=>x===cal,'data-cal')+'</div></div>')+
+ stats([['平均置信度',ratio(m.confidence)],['准确率',ratio(m.accuracy)],['负对数似然 NLL',m.nll.toFixed(4)],['校准误差 ECE',ratio(m.ece10)]])+
+ grid('<h2>可靠性图</h2>'+svg+'</svg>'+note('点越大，箱内样本越多。虚线表示置信度与正确率一致，橙色点为过度自信。'),
+ '<h2>非空分箱</h2>'+table(['区间 %','窗口','置信度','正确率'],a.map(z=>[z.bin*10+'–'+(z.bin+1)*10,z.n,ratio(z.confidence),ratio(z.accuracy)]))+hint('分箱误差按人数和按窗口汇总可能不同。温度缩放保持分类不变，另两种逐类方法可能改变最高分对应的活动。'))+
+ box('<h2>温度缩放后的个人偏差</h2>'+table(['被试','平均置信度','准确率','10 箱 ECE'],d.people.slice().sort((a,b)=>b.ece10-a.ece10).map(z=>['S'+z.subject,ratio(z.confidence),ratio(z.accuracy),ratio(z.ece10)])));
+}
+const rules={Gap:'前二间隔',Vote:'投票分歧',Learned:'学习式预警',ByClass:'按预测类别定阈值',Max:'最高分缺口',Entropy:'预测熵',JS:'JS 散度',SVMgap:'单模 SVM 间隔',Explore:'手动探索间隔'};
+function decision(){
+ const ids=[...new Set(d.windows.map(w=>w[1]))].sort((a,b)=>a-b);
+ const controls=box('<div class="line">'+sel('person','被试',[['all','全部'],...ids.map(v=>[v,'S'+v])],group)+sel('method','规则',Object.entries(rules),rule)+(rule==='Explore'?'<label>最小前二分差　<input type="range" min="0" max="1" step=".01" value="'+cut+'" id="slider"> <b id="threshold">'+cut.toFixed(2)+'</b></label>':sel('goal','目标覆盖',[80,90,95].map(v=>[v,v+'%']),goal))+'</div>'+note(rule==='Explore'?'手动阈值仅供理解，不能用于在本批结果上选出最终规则。':'每折在训练人员内锁定风险阈值，实际覆盖率会偏离训练目标。所有规则针对五模型等权软投票。'));
+ return controls+'<div id="readout"></div>';
+}
+function score(){
+ const ix=d.keys.indexOf('k_'+rule+'_'+goal),keep=w=>rule==='Explore'?(1-w[6]>=cut):!!w[ix],err=w=>w[2]!==w[3];
+ const all=d.windows.filter(w=>group==='all'||w[1]==group),answered=all.filter(keep),wrong=answered.filter(err),errors=all.filter(err),n=all.length;
+ const rows=lab.slice(1).map((name,i)=>{let a=all.filter(w=>w[2]==i+1),s=a.filter(keep);return [name,s.length/a.length,s.filter(err).length/a.length]});
+ let z=stats([['全部窗口准确率',ratio(1-errors.length/n)],['实际覆盖率',ratio(answered.length/n)],['已答准确率',ratio(1-wrong.length/answered.length)],['已答错窗',wrong.length+' / '+answered.length]]);
+ z+=grid('<h2>各活动的回答比例</h2>'+note('<i class="key" style="background:#128478"></i>正确<i class="key" style="background:#d45636"></i>错误<i class="key" style="background:#e4ebee"></i>暂缓')+bars(rows)+note('百分比为各真实活动中得到回答的比例。评估时才使用真实类别。'),
+ '<h2>判决去向</h2>'+table(['状态','判对','判错','合计'],[['输出',answered.length-wrong.length,wrong.length,answered.length],['暂缓',n-answered.length-errors.length+wrong.length,errors.length-wrong.length,n-answered.length],['全部',n-errors.length,errors.length,n]],'输出')+
+ hint('共 <b>'+n+'</b> 窗。暂缓 <b>'+(n-answered.length)+'</b> 窗，截住 <b>'+(errors.length-wrong.length)+'</b> 个错误。已放行的错误中有 <b>'+wrong.filter(w=>w[4]===5).length+'</b> 个来自五模型一致判断。')+note('暂缓不会创造新的活动类别。已答准确率以得到回答的窗口为分母。'));
+ z+=box('<h2>仍然放行的错误</h2>'+note('按温度缩放后的置信度从高到低，最多展示 40 条。起点为实验记录内零基采样位置。')+(wrong.length?table(['行号','被试','真值','判断','最高票','置信度','实验 / 起点'],wrong.slice().sort((a,b)=>b[5]-a[5]).slice(0,40).map(w=>[w[0],'S'+w[1],lab[w[2]],w[3]===w[2]?'正确':'<b class="bad">'+lab[w[3]]+'</b>',w[4],ratio(w[5]),w[7]+' / '+w[8]])):'<p>当前条件没有放行错误。</p>'));
+ $('readout').innerHTML=z;
+}
+function describe(z){let a=z.axis;return z.kind==='clean'?'干净信号':z.kind==='rotation'?'旋转 '+a+' '+(z.level*z.rep>0?'+':'')+z.level+'°':z.kind==='noise'?'加噪 '+z.level+' mg · 种子 '+z.rep:z.kind==='lost'?('单轴归零 · '+a):'斜轴 30° 与中档噪声 · '+z.rep}
+function stress(){
+ const z=d.alarms.find(v=>v.scenario===scenario), q=d.cases.filter(v=>v.scenario===scenario),names={plain:'原 LR',rotation:'旋转增强',noise:'噪声增强',joint:'联合增强',Soft:'原五模'},rec=d.rec.find(v=>v.scenario===scenario);
+ const before=d.cases.filter(v=>v.scenario==='clean');
+ return box('<div class="line"><h2>从同一窗口重算特征</h2>'+sel('scene','信号条件',d.alarms.map(i=>[i.scenario,describe(i)]),scenario)+'</div>'+note('下面四项只针对原五模与冻结的干净阈值。覆盖率和已答错误率使用间隔规则，置信度分组另以校准后最高概率 ≥ 90% 定义。'))+
+ stats([['全窗准确率',ratio(1-z.errors/z.n)],['实际覆盖率',ratio(z.coverage)],['已答错误率',ratio(z.risk)],['高置信组错误率',ratio(z.highwrong/z.high)]])+
+ grid('<h2>同场景的逐人 Macro-F1</h2>'+bars([...q.map(v=>[names[v.model],v.subject_f1]),...(rec?[['备用 LR',rec.Spare]]:[])])+hint(rec?'备用 LR 在训练时已将相同通道归零。整窗为零的规则仅在这种模拟故障下验证。':'四个 LR 使用相同的正则化配置和样本总权重。原五模使用干净数据训练，作为参考。'),
+ '<div class="line"><h2>各活动召回率</h2>'+sel('classmodel','模型',Object.entries(names),cl)+'</div>'+bars(d.classrec.filter(v=>v.scenario===scenario&&v.model===cl).map(v=>[lab[v.label],v.recall]))+note('按真实类别统计，未暂缓，分母为该类全部窗口。'))+
+ box('<h2>对照干净信号</h2>'+table(['模型','干净逐人 F1','本次逐人 F1','本次准确率','错误数'],q.map(v=>[names[v.model],ratio(before.find(b=>v.model===b.model).subject_f1),ratio(v.subject_f1),ratio(v.acc),v.errors]),'联合增强'));
+}
+function draw(){
+ d=data[$('split').value];$('nav').innerHTML=buttons(title.map((t,i)=>[i,'0'+(i+1)+' '+t]),i=>i===page,'data-page');
+ $('body').innerHTML=[fusion,calibration,decision,stress][page]();if(page===2)score();
+}
+document.addEventListener('click',e=>{let k=e.target.dataset;if(k.page!==undefined)page=+k.page;else if(k.model){if(selected.has(k.model)){if(selected.size===1)return;selected.delete(k.model)}else selected.add(k.model)}else if(k.cal)cal=k.cal;else return;draw()});
+document.addEventListener('change',e=>{let t=e.target;if(t.id==='split')group='all';else if(t.id==='method')rule=t.value;else if(t.id==='person')group=t.value;else if(t.id==='goal')goal=+t.value;else if(t.id==='scene')scenario=t.value;else if(t.id==='classmodel')cl=t.value;else return;draw()});
+document.addEventListener('input',e=>{if(e.target.id==='slider'){cut=+e.target.value;$('threshold').textContent=cut.toFixed(2);score()}});
+draw();
+</script></body></html>
