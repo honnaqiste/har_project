@@ -1,0 +1,11 @@
+track,fold,labels,models,Nested,OldNested,Compact
+raw3,1,1195,182,SpinMid,OldStable,Octet
+raw3,2,1191,182,SpinWide,Rebuilt,QuietSoft
+raw3,3,1204,182,HybridDuo,OldUnit,HybridSplitSoft
+raw3,4,1181,182,QuietSharp,OldHard2,SplitHard
+raw3,5,1420,182,GyroSharp,OldThin,QuietHard
+bridge,1,1308,182,EvenThin,OldThin,QuietSoft
+bridge,2,1308,182,SoftQuietSharp,OldThin,HybridQuietHard
+bridge,3,1302,182,HeavyThin,OldSoft,HybridSplitSoft
+bridge,4,1293,182,HalfSharp,OldGuard3,Octet
+bridge,5,1541,182,MeanGate,OldSoft,HybridQuietSoft

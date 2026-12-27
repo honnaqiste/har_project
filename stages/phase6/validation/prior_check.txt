@@ -1,0 +1,15 @@
+../HAR23-phase3.zip: OK
+../HAR23-phase4.zip: OK
+../HAR23-phase4-lite.zip: OK
+../HAR23-phase5.zip: OK
+../HAR23-phase5-lite.zip: OK
+../phase3/SHA256SUMS: OK
+../phase4/SHA256SUMS: OK
+../phase5/SHA256SUMS: OK
+../phase3      136 files verified
+../phase4      130 files verified
+../phase5      155 files verified
+PROTOCOL.md: OK
+inputs/subject_folds.csv: OK
+results/raw3_lock.json: OK
+results/bridge_lock.json: OK

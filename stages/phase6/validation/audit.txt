@@ -1,0 +1,35 @@
+raw3_review     ABC           22/2502   99.12070%   >99% True
+raw3_review     Quartet       19/2502   99.24061%   >99% True
+raw3_review     Nested        19/2502   99.24061%   >99% True
+raw3_review     Compact       18/2502   99.28058%   >99% True
+raw3_review     Spectrum      18/2502   99.28058%   >99% True
+raw3_review     VFlat         36/2502   98.56115%   >99% False
+raw3_review     VNested       18/2502   99.28058%   >99% True
+checked 197 outputs and 116 pairs
+raw3_cv         ABC           81/6191   98.69165%   >99% False
+raw3_cv         Quartet       58/6191   99.06316%   >99% True
+raw3_cv         Nested        66/6191   98.93394%   >99% False
+raw3_cv         Compact       60/6191   99.03085%   >99% True
+raw3_cv         Spectrum      81/6191   98.69165%   >99% False
+raw3_cv         VFlat        108/6191   98.25553%   >99% False
+raw3_cv         VNested       84/6191   98.64319%   >99% False
+checked 355 outputs and 116 pairs
+raw3 repeated checks, input schemas, branch isolation and label probe verified
+bridge_review   ABC           23/2690   99.14498%   >99% True
+bridge_review   Quartet       23/2690   99.14498%   >99% True
+bridge_review   Nested        23/2690   99.14498%   >99% True
+bridge_review   Compact       22/2690   99.18216%   >99% True
+bridge_review   Spectrum      24/2690   99.10781%   >99% True
+bridge_review   VFlat         57/2690   97.88104%   >99% False
+bridge_review   VNested       26/2690   99.03346%   >99% True
+checked 197 outputs and 116 pairs
+bridge_cv       ABC          108/6752   98.40047%   >99% False
+bridge_cv       Quartet       95/6752   98.59301%   >99% False
+bridge_cv       Nested        99/6752   98.53377%   >99% False
+bridge_cv       Compact      100/6752   98.51896%   >99% False
+bridge_cv       Spectrum     107/6752   98.41528%   >99% False
+bridge_cv       VFlat        143/6752   97.88211%   >99% False
+bridge_cv       VNested      108/6752   98.40047%   >99% False
+checked 355 outputs and 116 pairs
+bridge repeated checks, input schemas, branch isolation and label probe verified
+Verified predictions, paired deltas, selection locks, groups and refits.
