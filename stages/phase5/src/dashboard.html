@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAR 23 · 三秒活动识别逐窗复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f5;color:#18384a;font:15px/1.55 -apple-system,"PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1300px;margin:auto;padding:25px}h1{font-size:29px;line-height:1.25;margin:6px 0}p{margin:6px 0;color:#456272}small,.sub{font-size:12px;color:#426172}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #14374a;margin-bottom:15px;padding-bottom:16px}header strong{color:#007469;letter-spacing:1.5px}section{padding:17px;background:white;border:1px solid #d9e4e5;border-radius:10px;margin-bottom:14px;min-width:0}label{display:flex;flex-direction:column;font-size:12px;color:#294d60;min-width:110px;flex:1}label span{margin-bottom:3px}select,button{background:#fff;border:1px solid #c1d4d6;border-radius:5px;padding:8px 9px;font:inherit;color:inherit;cursor:pointer}select{font-size:14px;width:100%}button:hover,button:focus-visible{border-color:#006d67;background:#eff8f5}button:disabled{opacity:.5;cursor:default}.bar,.inline{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}.bar label{min-width:130px}.kpi{display:grid;grid-template-columns:1.5fr 1.5fr 1.25fr 1fr 1fr 1fr;gap:12px;margin:13px 0 0}.kpi div{background:#eff5f6;padding:10px 14px;border-radius:5px}.kpi b{display:block;font-size:23px}.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:14px}h2{font-size:17px;margin:0 0 6px}.pos{color:#00756a}.neg{color:#b8482f}.scroll{max-height:305px;overflow:auto}table{border-spacing:0;font-size:13px;width:100%}th,td{text-align:center;padding:6px 4px;border-bottom:1px solid #eff4f5}th{font-weight:500;position:sticky;top:0;background:#214358;color:white}tr[data-id]{cursor:pointer}tr.chosen,tr[data-id]:hover{background:#e1f3f0}.cm{table-layout:fixed;margin-top:12px}.cm td{padding:8px 2px;color:#173447;border:2px solid white;font-size:15px}.cm td:first-child{font-size:13px}svg{width:100%;display:block}.case{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}#list button{border:0;padding:1px 4px}.muted{background:#fbf5e9;color:#785a30;padding:10px 13px;font-size:13px}#trace{margin-top:10px}.inline button{font-size:13px}#example{font-size:16px;font-weight:600}summary{cursor:pointer;color:#176058}footer{font-size:13px;color:#4a6976}a{color:#006d67}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr;gap:0}.kpi{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}.bar label{flex-basis:27%}header{display:block}.cm td{font-size:13px}}
+@media(max-width:540px){main{padding:9px}section{padding:11px}.kpi{grid-template-columns:repeat(2,1fr);gap:6px}.kpi b{font-size:21px}th,td{padding:5px 2px;font-size:12px}.bar label{min-width:43%}.cm th{font-size:11px}#list{min-width:284px}#example{font-size:14px}h1{font-size:22px}}
+</style><main>
+<header><div><strong>HAR 23　/　第五阶段</strong><h1>三秒钟里，模型改对了哪些动作？</h1><p>同一人、同一窗配对比较。选择错例，查看两种传感器的原始轨迹。</p></div><small>50 Hz　·　150 点　·　561 维　·　6 类<br>数据内嵌，离线可用</small></header>
+<section><div class="bar">
+<label><span>数据路线</span><select id="track"><option value="raw3">连续标注主线</option><option value="bridge">2013 精确重接</option></select></label>
+<label><span>受试者分区</span><select id="split"><option value="cv">21 人跨人开发</option><option value="review">9 人历史复核</option></select></label>
+<label><span>参照模型</span><select id="base"></select></label><label><span>比较模型</span><select id="new"></select></label>
+<label><span>受试者</span><select id="person"></select></label><label><span>真实活动</span><select id="act"></select></label><button id="reset">复位</button></div><div id="kpis" class="kpi"></div><p class="sub" id="foot"></p></section>
+<div class="grid"><section><h2>比较模型的混淆矩阵</h2><p class="sub">行是真值，列是预测。数字为窗口数，颜色深浅对应行内比例。</p><table id="cm" class="cm"></table><p class="sub" id="worst"></p></section>
+<section><div class="case"><h2>逐窗核对</h2><div class="inline"><select id="type" aria-label="变化类型" style="width:auto"><option value="any">全部错例</option><option value="fix">纠正</option><option value="hurt">新增</option><option value="both">两者都错</option></select><button id="csv">导出错例</button></div></div><p id="num" class="sub"></p><div class="scroll"><table id="list"></table></div></section></div>
+<section><div class="case"><h2 id="example">信号</h2><div class="inline"><button id="prev">上一个</button><button id="next">下一个</button><button id="signal">导出 150 × 6</button></div></div><p id="addr" class="sub"></p><div id="trace"></div><small>上图为加速度，下图为角速度。图内三轴共用纵轴，图间按原始值独立缩放。每个点间隔 0.02 秒。导出的信号无表头，可交给对应路线的预测器。</small></section>
+<section><h2>按人查看净纠正数</h2><p class="sub">每格为该人的纠正数减新增数。点击后筛选此人，重复点击取消。这里只受真实活动筛选影响。</p><div id="people" class="inline"></div></section>
+<details><summary>怎样解释这几个模型</summary><p>FlatAlign 和 FlatAug 是第四阶段平面核，Final 是第四阶段最终方案。Fixed 是沿用原 561 列的开发固定式，Nested 是将原列候选在训练人中重新选择的结果。Spectrum 使用重定义的 561 项统计，VNested 是同类候选的嵌套结果，VFlat 使用相同统计直接六分类。sCross 只替换坐站分支。9 人分区使用全开发池确定的配置，不能称为盲测。</p></details>
+<footer><p>两条路线来自相同人群。按人或动作筛选只用于复核，人员信息从未交给预测器。<a href="REPORT.html">阅读完整实验报告</a></p></footer>
+</main><script>
+const data=@@DATA@@,names=@@NAMES@@,lab=['','步行','上楼','下楼','静坐','站立','躺卧'],el=k=>document.getElementById(k),val=k=>el(k).value;
+const map={FlatAlign:'四 · FlatAlign',FlatAug:'四 · FlatAug',Final:'四 · Final',Fixed:'原列 · 固定',Nested:'原列 · 嵌套',Spectrum:'等维 · 固定',VNested:'等维 · 嵌套',VFlat:'等维 · 单模型',sCross:'多核 · 首轮'};
+let cases=[],ds,ix,idx,A,B,token=0,signal;
+const option=(a,b)=>'<option value="'+a+'">'+b+'</option>',options=names.map(k=>option(k,map[k])).join('');
+el('base').innerHTML=options;el('new').innerHTML=options;el('act').innerHTML=lab.map((v,i)=>option(i,v||'全部活动')).join('');
+function pct(a,n){return n?(100*a/n).toFixed(2)+'%':'—'}
+function setup(reset=false){
+ if(reset){for(let k of ['track','split','act','type'])el(k).selectedIndex=0;el('base').value='Final';el('new').value='Spectrum'}
+ ds=data[val('track')+val('split')];ix=[...new Set(ds.rows.map(a=>a[1]))].sort((a,b)=>a-b);
+ el('person').innerHTML=option(0,'全部人员')+ix.map(i=>option(i,'S'+i)).join('');update()
+}
+function type(r){return (r[A]!==r[2]?(r[B]===r[2]?'fix':'both'):(r[B]!==r[2]?'hurt':'ok'))}
+function update(){
+ A=ds.count+names.indexOf(val('base'));B=ds.count+names.indexOf(val('new'));
+ let sel=+val('person'),act=+val('act'),mode=val('type'),cm=Array.from({length:6},()=>Array(6).fill(0)),n=0,c=0,d=0,fix=0,hurt=0,both=0,tally={};
+ cases=[];ds.rows.forEach((r,i)=>{if(act&&r[2]!==act)return;let t=type(r);tally[r[1]]=(tally[r[1]]||0)+(t==='fix')-(t==='hurt');if(sel&&r[1]!==sel)return;
+ n++;cm[r[2]-1][r[B]-1]++;c+=r[A]===r[2];d+=r[B]===r[2];fix+=t==='fix';hurt+=t==='hurt';both+=t==='both';
+ if(t!=='ok'&&(mode==='any'||mode===t))cases.push(i)});
+ el('kpis').innerHTML=[['参照准确率',pct(c,n)],['比较准确率',pct(d,n)],['窗口',n],['纠正',fix,'pos'],['新增',hurt,'neg'],['两者都错',both]].map(x=>'<div>'+x[0]+'<b class="'+(x[2]||'')+'">'+x[1]+'</b></div>').join('');
+ el('foot').textContent='净纠正 '+(fix-hurt)+' 窗。'+(val('split')==='cv'?'当前受试者未进入该折训练。嵌套方案在每个外折重新选择。':'历史复核人群曾被前期评估，不能据此重新选模型。');
+ let off=[];el('cm').innerHTML='<tr><th>真\\预</th>'+lab.slice(1).map(l=>'<th>'+l+'</th>').join('')+'</tr>'+cm.map((r,i)=>{let total=r.reduce((a,b)=>a+b);return '<tr><td>'+lab[i+1]+'</td>'+r.map((x,j)=>{let a=x/(total||1);if(i!==j&&x)off.push([x,i,j]);let diag=i===j;return '<td title="'+pct(x,total)+'" style="background:rgba('+(diag?'0,117,103,':'214,97,52,')+(diag?.04+a*.9:x?.12+Math.sqrt(a)*.8:.02)+');color:'+(a>.62?'white':'#163948')+'">'+(x||'·')+'</td>'}).join('')+'</tr>'}).join('');
+ off.sort((a,b)=>b[0]-a[0]);el('worst').textContent=off.length?'最常见错分　'+off.slice(0,3).map(([x,i,j])=>lab[i+1]+' → '+lab[j+1]+' '+x).join('　'):'此范围内没有错分。';
+ el('people').innerHTML=ix.map(i=>'<button class="'+(tally[i]>0?'pos':tally[i]<0?'neg':'')+'" data-person="'+i+'" style="'+(i===sel?'border:2px solid #167768':'')+'">S'+i+'　'+(tally[i]>0?'+':'')+(tally[i]||0)+'</button>').join('');
+ el('num').textContent=cases.length+' 窗　·　错例类型只影响列表和下载';el('csv').disabled=!cases.length;
+ el('list').innerHTML='<tr><th>行号</th><th>人</th><th>真值</th><th>参照</th><th>比较</th><th>变化</th></tr>'+cases.map((i,j)=>{let r=ds.rows[i],t=type(r);return '<tr data-id="'+j+'"><td><button>'+r[0]+'</button></td><td>S'+r[1]+'</td><td>'+lab[r[2]]+'</td><td>'+lab[r[A]]+'</td><td>'+lab[r[B]]+'</td><td class="'+(t==='fix'?'pos':t==='hurt'?'neg':'')+'">'+({fix:'纠正',hurt:'新增',both:'同错'})[t]+'</td></tr>'}).join('');
+ show(0)
+}
+function path(a,k){
+ let w=Math.max(334,Math.min(1060,el("trace").clientWidth)),h=w<600?175:145,pad=73,vals=a.filter((_,i)=>(i%6>=3)===!!k),hi=Math.max(...vals),lo=Math.min(...vals),span=Math.max(.0001,hi-lo);lo-=span*.09;hi+=span*.09;
+ const x=i=>pad+i*(w-pad-14)/150,y=v=>h-24-(v-lo)*(h-44)/(hi-lo);
+ let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(k?'角速度':'加速度')+'"><text x="2" y="13" fill="#274658" font-size="13">'+(k?'角速度 rad/s':'加速度 g')+'</text>';
+ for(let i=0;i<=6;i+=(w<480?2:1)){s+='<path stroke="#e3ecee" d="M'+x(i*25)+' 20V'+(h-24)+'"/><text font-size="12" fill="#486574" x="'+x(i*25)+'" y="'+(h-6)+'" text-anchor="middle">'+(i/2).toFixed(1)+'</text>'}
+ for(let i=0;i<3;i++){let v=lo+i*(hi-lo)/2;s+='<path stroke="#e3ecee" d="M'+pad+' '+y(v)+'H'+(w-14)+'"/><text x="70" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="#486574">'+v.toFixed(4)+'</text>'}
+ ;['#007468','#d25e31','#375eb3'].forEach((col,c)=>{let d='';for(let i=0;i<150;i++)d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(a[i*6+k*3+c]).toFixed(2);s+='<path stroke="'+col+'" stroke-width="1.8" fill="none" d="'+d+'"/><text x="'+(w-161+c*53)+'" y="13" fill="'+col+'" font-size="13">━ '+('XYZ'[c])+'</text>'});return s+'</svg>'}
+async function show(j){
+ let version=++token;idx=j;el('signal').disabled=true;el('prev').disabled=!j;el('next').disabled=j>=cases.length-1;
+ el('trace').innerHTML='';el('addr').textContent='';if(!cases.length){el('example').textContent='当前筛选没有对应错例';return}
+ let i=cases[j],r=ds.rows[i];document.querySelectorAll('#list tr[data-id]').forEach(a=>a.classList.toggle('chosen',+a.dataset.id===j));
+ let line=document.querySelector('#list .chosen'),box=el('list').parentElement;if(line&&box){let u=line.offsetTop-el('list').offsetTop;if(u<box.scrollTop+32||u>box.scrollTop+box.clientHeight-40)box.scrollTop=Math.max(0,u-36)}
+ el('example').textContent='S'+r[1]+' · 第 '+r[0]+' 行　真值 '+lab[r[2]]+'　参照 '+lab[r[A]]+'　比较 '+lab[r[B]];
+ el('addr').textContent=(r[3]?'外折 '+r[3]:'历史复核')+'　'+(ds.count===7?'实验 '+r[4]+'　原始点 ['+r[5]+', '+r[6]+')':'UCI 240 原表第 '+r[0]+'、'+r[4]+' 行精确重接')+'　·　横轴为秒';
+ try{let arr=Uint8Array.from(atob(ds.signals[i]),c=>c.charCodeAt(0)),stream=new Blob([arr]).stream().pipeThrough(new DecompressionStream('deflate')),v=new Float64Array(await new Response(stream).arrayBuffer());if(version!==token)return;
+ if(v.length!==900)throw Error('长度异常');signal=Array.from(v);el('trace').innerHTML=path(signal,0)+path(signal,1);el('signal').disabled=false}catch(e){el('trace').textContent='此浏览器无法本地解压信号。请用支持 DecompressionStream 的新版浏览器打开。'}
+}
+function download(name,text){let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+el('csv').onclick=()=>download(val('track')+'_'+val('split')+'_errors','row,subject,y,fold,baseline_'+val('base')+',model_'+val('new')+'\n'+cases.map(i=>{let r=ds.rows[i];return [...r.slice(0,4),r[A],r[B]].join(',')}).join('\n'));
+el('signal').onclick=()=>download(val('track')+'_'+val('split')+'_'+ds.rows[cases[idx]][0],Array.from({length:150},(_,i)=>signal.slice(6*i,6*i+6).join(',')).join('\n'));
+el('people').onclick=e=>{let a=e.target.closest('button');if(a){el('person').value=val('person')===a.dataset.person?'0':a.dataset.person;update()}};
+el('list').onclick=e=>{let a=e.target.closest('tr[data-id]');if(a)show(+a.dataset.id)};
+el('prev').onclick=()=>show(idx-1);el('next').onclick=()=>show(idx+1);
+el('reset').onclick=()=>setup(true);for(let k of ['track','split'])el(k).onchange=()=>setup();for(let k of ['base','new','person','act','type'])el(k).onchange=update;setup(true);window.addEventListener('resize',()=>{if(signal&&cases.length)el('trace').innerHTML=path(signal,0)+path(signal,1)});
+</script></html>
