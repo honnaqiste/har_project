@@ -1,0 +1,101 @@
+{
+  "winners": {
+    "1": {
+      "d": "Stable",
+      "s": "Align"
+    },
+    "2": {
+      "d": "GX950",
+      "s": "Aug"
+    },
+    "3": {
+      "d": "GX900",
+      "s": "Align"
+    },
+    "4": {
+      "d": "GX950",
+      "s": "Cov"
+    },
+    "5": {
+      "d": "GX951",
+      "s": "Align"
+    },
+    "0": {
+      "d": "GX900",
+      "s": "Align"
+    }
+  },
+  "candidates": [
+    "LGB",
+    "Tree",
+    "Extra",
+    "Z",
+    "Rank",
+    "Person",
+    "LR",
+    "Stable",
+    "Smooth",
+    "CE",
+    "Sup",
+    "Cross",
+    "Trees",
+    "Domain",
+    "Neural",
+    "Blend",
+    "Experts",
+    "Pair",
+    "Gravity",
+    "Invariant",
+    "Ratios",
+    "Shapes",
+    "Cov",
+    "Moderate",
+    "Strong",
+    "Linear",
+    "Tight",
+    "Tilt",
+    "Gyro",
+    "Motion",
+    "Sway",
+    "Clean",
+    "Aug",
+    "Align",
+    "Pitch",
+    "Amp",
+    "AugStable",
+    "Focus",
+    "GX500",
+    "GX501",
+    "GX800",
+    "GX801",
+    "GX900",
+    "GX901",
+    "GX950",
+    "GX951",
+    "GZ500",
+    "GZ501",
+    "GZ800",
+    "GZ801",
+    "GZ900",
+    "GZ901",
+    "GZ950",
+    "GZ951",
+    "MixPA",
+    "MixPF",
+    "MixSF",
+    "MixPM"
+  ],
+  "hashes": {
+    "models": "da65c127f32e392daa77fa8afa455328cc2eff1e1d36b4f29ef23069a7e59f9c",
+    "metric": "e0f9bb712f677510cbf2fb5f0e80251f6ec54ec77d966de04e506d8463da5f41",
+    "data": "1ab62b43bc6e6eccf34c3ed085239c659960c7ba92183b32deda3ca2bb23f5c6",
+    "selectors_har": "1ab2590cbee6fc4bc7f8ec3e7da6317f32a615693fda3cdcbc8e2dedfab31a6c",
+    "geometry": "fe721dc82a36b6b9ef3efb31aee0988c1c8c4d41461da4a3b6e5f0d8f13421cf",
+    "rotation": "af60a951e85a7fe77316345d7816916526613886b7a06cb972154965c78abf35",
+    "refine": "bdddd618593fa68f8b18848b216b5b8e79d7d06ea983f13b607d217f91d3e234",
+    "advance": "26306f1fd0ec04fc3aa2caa06f88ac4e8bceddeb35a58a81cc436aee6135001b",
+    "flat": "af4be613d8ca4989f87b89075b886f3e4c8afb0f434e8533b720d5cb57388824",
+    "predict": "e6922b8ea0145a5716b7794bb1fa1f9ea839667efbc75be82716613a6d4f7e03"
+  },
+  "protocol": "ace38eb6e2b115476bbe8cab14dbe4e594b1aad74c33374d17659fee6fddedc7"
+}

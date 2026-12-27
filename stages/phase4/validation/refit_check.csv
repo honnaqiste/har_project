@@ -1,0 +1,9 @@
+track,split,model,windows,errors,different
+raw3,cv,Final,6191,160,0
+raw3,cv,LGB,6191,288,0
+raw3,review,Final,2502,65,0
+raw3,review,LGB,2502,97,0
+bridge,cv,Final,6752,198,0
+bridge,cv,LGB,6752,413,0
+bridge,review,Final,2690,88,0
+bridge,review,LGB,2690,134,0

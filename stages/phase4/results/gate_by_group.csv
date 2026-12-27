@@ -1,0 +1,13 @@
+track,split,group,n,people,LGB,FlatAlign,Pitch,AugStable,Final
+raw3,cv,near,1884,20,42,42,19,32,19
+raw3,cv,between,553,21,14,12,6,9,6
+raw3,cv,far,283,11,27,26,29,14,14
+raw3,review,near,866,9,20,14,18,16,18
+raw3,review,between,186,9,8,4,6,5,5
+raw3,review,far,107,5,1,1,2,4,4
+bridge,cv,near,2040,20,75,47,30,46,29
+bridge,cv,between,584,21,39,18,14,23,16
+bridge,cv,far,313,12,55,25,35,24,24
+bridge,review,near,910,9,43,23,40,37,40
+bridge,review,between,217,9,12,2,8,2,3
+bridge,review,far,111,5,4,1,3,1,1

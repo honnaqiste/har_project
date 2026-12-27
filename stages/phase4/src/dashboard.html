@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐窗对照 · 第 23 题</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#eef3f4;color:#163349;font-variant-numeric:tabular-nums}main{max-width:1230px;margin:auto;padding:30px 26px 60px}header{display:flex;align-items:center;justify-content:space-between}.logo{color:#007269;font-size:13px;font-weight:650;letter-spacing:.12em}h1{font-size:31px;margin:4px 0 8px;letter-spacing:-.03em}h2{font-size:18px;margin:0 0 10px}p{margin:4px 0 10px;color:#436174}select,button{font:inherit;cursor:pointer;color:inherit;border-radius:7px;border:1px solid #c3d4d9;background:white;padding:8px 10px}button:disabled{cursor:default;opacity:.4}button:focus-visible,select:focus-visible{outline:3px solid #139384}label,small{color:#48697a;font-size:13px}label select{display:block;width:100%;margin-top:4px;font-size:15px}.filters,.stats,.panels{display:grid;gap:14px;margin-top:16px}.filters{grid-template-columns:1.5fr 1fr .88fr 1.2fr 1.2fr}.stats{grid-template-columns:repeat(4,1fr)}.stats div,section,.note{background:white;border:1px solid #d9e4e6;border-radius:12px;padding:18px 20px}.stats b{display:block;font-weight:650;font-size:27px;line-height:1.35;color:#006f65}.stats span{color:#466378;font-size:13px}.stats .neg,.red{color:#b3452a}.green{color:#006e64}.panels{grid-template-columns:1.05fr 1fr}section{min-width:0}.matrix{display:grid;grid-template-columns:1.1fr repeat(6,1fr);gap:4px;align-items:center;margin:14px 0 12px}.matrix span{text-align:center;font-size:13px}.matrix button{border:0;height:46px;border-radius:5px;padding:0;font-weight:600}.matrix button.active{outline:2px solid #132d44;outline-offset:1px}.smallBtn{float:right;font-size:12px;padding:4px 8px}.bars{overflow-y:auto;height:335px;margin-top:13px}.bars button{width:100%;border:0;padding:4px;font-size:13px;display:grid;grid-template-columns:48px auto 54px;align-items:center}.bars button:hover{background:#ecf5f7}.axis{height:17px;background:linear-gradient(to right,#f6f9fa 49.75%,#96abb2 49.75% 50.25%,#f6f9fa 50.25%);position:relative}.axis i{position:absolute;height:12px;top:2px}.records{margin-top:14px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.records h2{margin:0 auto 0 0}.records select,.controls button{font-size:13px;padding:6px 10px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:8px 12px;text-align:center;border-bottom:1px solid #deeaee}th{background:#1e4054;color:#fff;font-weight:500}tbody tr:nth-child(2n){background:#f6f9fa}.note{font-size:13px;margin-top:15px;color:#486477}.note b{color:#007369}.badge{padding:6px 10px;border-radius:6px;background:#dcefed;color:#006a61}.summary{min-height:24px;margin:13px 0 0;font-size:14px}#hint{min-height:22px;margin:8px 0;font-size:13px}#cell{clear:both;font-size:13px}.pill{font-size:13px;background:#f8fbfc;margin-right:6px}.muted{color:#708895}
+@media(max-width:920px){main{padding:18px 12px}.panels{grid-template-columns:1fr}.filters,.stats{grid-template-columns:repeat(2,1fr)}.filters label:first-child{grid-column:span 2}section,.stats div{padding:13px}.stats b{font-size:23px}h1{font-size:26px}.badge{display:none}.matrix span{font-size:11px}.matrix button{height:39px;font-size:13px}.matrix{gap:3px}}
+</style>
+<main>
+<header><div><div class="logo">HAR　/　23　·　第四阶段</div><h1>哪些动作改判了？</h1></div><span class="badge">单个 3 秒窗　·　561 维　·　全量六分类</span></header>
+<p>在同一批真实窗口上比较两个模型。点击矩阵格子查错例，点击被试条形查看个人表现。</p>
+<div class="filters">
+<label>信号来源<select id="source"><option value="raw3">连续标注 · 3 秒</option><option value="bridge">2013 信号重接 · 3 秒</option></select></label>
+<label>验证方式<select id="split"><option value="cv">21 人五折</option><option value="review">9 人历史复核</option></select></label>
+<label>被试<select id="person"></select></label><label>比较方案<select id="model"></select></label><label>对照方案<select id="base"></select></label>
+</div>
+<div id="summary" class="summary"></div>
+<div class="stats" id="stats"></div>
+<div class="panels">
+<section><button id="clear" class="smallBtn">清除格选</button><h2 id="mh">混淆矩阵</h2><small>行是真实类别，列是比较方案的预测，数值为窗口数。</small><div id="matrix" class="matrix"></div><p id="cell"></p></section>
+<section><button id="all" class="smallBtn">全部被试</button><h2>逐人净减少的错误</h2><small>对照错数减去比较错数。向右代表改善，向左代表退步。</small><div class="bars" id="bars"></div></section>
+</div>
+<section class="records"><div class="controls"><h2>逐窗证据</h2><select aria-label="记录筛选" id="filter"><option value="any">至少一方错</option><option value="gain">纠正旧错</option><option value="loss">新增错分</option><option value="both">双方均错</option><option value="all">全部窗口</option></select><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></div>
+<p id="hint"></p>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div>
+</section>
+<div class="note"><b>如何解释这些结果</b>　固定方案经过开发探索，扩展嵌套逐折重新选模。历史复核人员已在早期实验中出现。两种来源同源，不能相加。逐人 F1 为每人六类 Macro-F1 再等权平均。表中多轴权重仅描述固定方案的动态分支，其他分支和其他模型不使用它。单窗显示到百分数，原始值见结果表。此页只读保存的预测，不重新拟合或调参。</div>
+</main>
+<script>
+const names=__NAMES__,records=__RECORDS__,lab=['步行','上楼','下楼','静坐','站立','躺卧'],el=id=>document.getElementById(id);
+const val=id=>el(id).value, pos=id=>4+Object.keys(names).indexOf(val(id)),label=id=>names[val(id)], sid=u=>'S'+String(u).padStart(2,'0');
+for(const id of ['model','base'])el(id).innerHTML=Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
+el('base').value='LGB';
+let cell=null,pg=0,rows=[],sub=[],a,b;
+function pct(p){return (p*100).toFixed(2)+'%'}
+function num(n){return n.toLocaleString('en-US')}
+function cm(rows,k){const c=Array.from({length:6},()=>Array(6).fill(0));for(let r of rows)c[r[2]-1][r[k]-1]++;return c}
+function f1(rs,k){let c=cm(rs,k);return c.reduce((z,r,i)=>z+2*r[i]/Math.max(1,r.reduce((s,v)=>s+v,0)+c.reduce((s,v)=>s+v[i],0)),0)/6}
+function count(rs,k){return rs.filter(r=>r[k]!==r[2]).length}
+function reset(){rows=records[val('source')+'_'+val('split')];el('person').innerHTML='<option value="">全部被试</option>'+[...new Set(rows.map(r=>r[1]))].sort((x,y)=>x-y).map(u=>'<option value="'+u+'">'+sid(u)+'</option>').join('');refresh()}
+function refresh(){cell=null;pg=0;a=pos('model');b=pos('base');sub=rows.filter(r=>!val('person')||+val('person')===r[1]);let n=sub.length,ea=count(sub,a),eb=count(sub,b),d=eb-ea,gain=sub.filter(r=>r[2]===r[a]&&r[2]!==r[b]).length,loss=gain-d;
+const ids=[...new Set(sub.map(r=>r[1]))],avg=k=>ids.reduce((s,u)=>s+f1(sub.filter(r=>r[1]===u),k),0)/ids.length;
+el('summary').textContent=label('model')+' 对比 '+label('base')+'　·　'+num(n)+' 窗　·　'+ids.length+' 人　·　'+(val('split')==='cv'?'每人仅用所在外折预测':'复核方案均由 21 人训练');
+el('stats').innerHTML=[[pct(1-ea/n),'准确率','对照 '+pct(1-eb/n)],[pct(avg(a)),'逐人 Macro-F1','对照 '+pct(avg(b))],[ea+' / '+num(n),'错误数 / 窗口数','对照错 '+eb+' 窗'],[(d>0?'+':'')+d,'净减少的错误','纠正 '+gain+'　新增 '+loss]].map(([v,l,t],i)=>'<div><small>'+l+'</small><b class="'+(i===3&&d<0?'neg':'')+'">'+v+'</b><span>'+t+'</span></div>').join('');
+const us=[...new Set(rows.map(r=>r[1]))].map(u=>{const z=rows.filter(r=>r[1]===u);return [u,count(z,b)-count(z,a)]}).sort((r,s)=>s[1]-r[1]||r[0]-s[0]);
+const mx=Math.max(1,...us.map(t=>Math.abs(t[1])));
+el('bars').innerHTML=us.map(([u,d])=>'<button data-sub="'+u+'"><b>'+sid(u)+'</b><span class="axis"><i style="width:'+Math.abs(d)*50/mx+'%;'+(d>=0?'left:50%;background:#00796f':'right:50%;background:#bf5036')+'"></i></span><b class="'+(d<0?'red':'green')+'">'+(d>0?'+':'')+d+'</b></button>').join('');
+for(const z of el('bars').children)z.onclick=()=>{el('person').value=z.dataset.sub;refresh()};
+draw();}
+function draw(){const c=cm(sub,a),mx=Math.max(1,...c.flat().filter((_,j)=>j%7));let str='<span>真 / 判</span>'+lab.map(t=>'<span>'+t+'</span>').join('');
+for(let i=0;i<6;i++){str+='<span>'+lab[i]+'</span>';for(let j=0;j<6;j++){
+let n=c[i][j],q=i===j?n/Math.max(1,c[i].reduce((p,q)=>p+q,0)):n/mx;
+str+='<button '+(!n?'disabled':'')+' aria-label="'+lab[i]+'判成'+lab[j]+' '+n+'窗" data-key="'+(6*i+j)+'" class="'+(cell===6*i+j?'active':'')+'" style="background:'+(n?(i===j?'rgba(0,113,104,':'rgba(192,67,39,')+(.15+.81*q)+')':'#e6ebee')+';color:'+(q>.58?'#fff':'#213c4b')+'">'+(n||'·')+'</button>';}}
+el('mh').textContent=label('model')+' · 混淆矩阵';el('matrix').innerHTML=str;
+el('matrix').querySelectorAll('button').forEach(z=>z.onclick=()=>{let k=+z.dataset.key;cell=cell===k?null:k;el('filter').value=cell===null?'any':'all';pg=0;draw()});
+el('cell').textContent=cell===null?'点击有数字的格子，下方只列出该格中的窗口。':'已选　'+lab[Math.floor(cell/6)]+' → '+lab[cell%6]+'　共 '+c.flat()[cell]+' 窗';
+table()}
+function table(){let t=val('filter');const s=sub.filter(r=>{if(cell!==null&&(r[2]-1)*6+r[a]-1!==cell)return false;let A=r[2]===r[a],B=r[2]===r[b];return ({any:!A||!B,gain:A&&!B,loss:!A&&B,both:!A&&!B,all:true})[t]});
+let pages=Math.max(1,Math.ceil(s.length/10));pg=Math.max(0,Math.min(pg,pages-1));el('prev').disabled=!pg;el('next').disabled=pg===pages-1;el('page').textContent=(pg+1)+' / '+pages;
+let raw=val('source')==='raw3';el('hint').textContent='共 '+num(s.length)+' 窗　'+(raw?'定位列为实验编号和窗起始采样点（从 0 计）':'定位列是 UCI 240 中两条原始记录的行号');
+el('thead').innerHTML='<tr>'+['被试','窗行号','定位','真实活动',label('base'),label('model'),'判定','多轴权重'].map(t=>'<th>'+t+'</th>').join('')+'</tr>';
+el('body').innerHTML=s.slice(pg*10,pg*10+10).map(r=>{let A=r[2]===r[a],B=r[2]===r[b];return '<tr>'+[sid(r[1]),r[0],raw?'E'+r.at(-1)+' · '+r.at(-2):r[0]+' + '+r.at(-2),lab[r[2]-1],lab[r[b]-1],lab[r[a]-1],A?(B?'均正确':'<b class="green">纠正</b>'):(B?'<b class="red">新增</b>':'均错'),pct(r.at(-3))].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('')||'<tr><td colspan="8">这个条件下没有记录。可清除格选或切换筛选条件。</td></tr>'}
+for(const id of ['source','split'])el(id).onchange=reset;for(const id of ['model','base','person'])el(id).onchange=refresh;el('clear').onclick=()=>{cell=null;pg=0;el('filter').value='any';draw()};el('all').onclick=()=>{el('person').value='';refresh()};el('filter').onchange=()=>{pg=0;table()};el('prev').onclick=()=>{pg--;table()};el('next').onclick=()=>{pg++;table()};reset();
+</script></html>
