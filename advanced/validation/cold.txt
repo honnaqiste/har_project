@@ -1,0 +1,3 @@
+scores 32 NPZ field-by-field equal
+models/0 4 NPZ field-by-field equal
+All calibration files byte identical

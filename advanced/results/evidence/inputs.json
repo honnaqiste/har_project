@@ -1,0 +1,13 @@
+{
+  "base": "24d1b1cac7c00d6570cec17a5f08ab8599708e2a",
+  "sha256": {
+    "addback.csv.gz": "d761c4449832e867c9ee247970a775f80eacd251aaff6f8cffbb335a2ac945cf",
+    "addback_windows.csv.gz": "15a8b28899a77c4bad8f5cb8d5730d5a988d933302e3a160c190f1cf59fdfe61",
+    "delete_one_windows.csv.gz": "50cc84bb63609abe91facbbea4010fd017c73c9c97272a5455f4fb5c010bc245",
+    "folds.csv": "825f480bda480b06bff90582aa6e88a18030808a64357d9faf65ca2a0a92644c",
+    "repeat.csv.gz": "e7be216098e05ea23e446b4d294bcb6ebe6a472a45bbdb55c07fd5d00e58ac1b",
+    "sources.csv": "e61834641b29cbf78a878b1df7a3d5832b18d0929720a0109f4ac183c060059b",
+    "windows.csv.gz": "1b8b9be1f0a916f458e000c9965cf927f4d2360ea9bb805b5639dc62a860355e"
+  },
+  "sources": 33
+}

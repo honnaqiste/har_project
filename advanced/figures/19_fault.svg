@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="已知单个故障轴时三种模型的准确率" viewBox="0 0 1000 393" width="1000" height="393" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>已知单个故障轴时三种模型的准确率</title>
+<rect x="0" y="0" width="1000" height="393" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="6" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">归零轴</text>
+<text x="364" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="middle">窗口准确率（%）</text>
+<line x1="158" y1="351" x2="571" y2="351" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="158" y1="47" x2="158" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="158" y1="351" x2="158" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="158" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="240.6" y1="47" x2="240.6" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="240.6" y1="351" x2="240.6" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="240.6" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">20</text>
+<line x1="323.2" y1="47" x2="323.2" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="323.2" y1="351" x2="323.2" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="323.2" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">40</text>
+<line x1="405.8" y1="47" x2="405.8" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="405.8" y1="351" x2="405.8" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="405.8" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">60</text>
+<line x1="488.4" y1="47" x2="488.4" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="488.4" y1="351" x2="488.4" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="488.4" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">80</text>
+<line x1="571" y1="47" x2="571" y2="350" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="571" y1="351" x2="571" y2="357" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="571" y="378" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">100</text>
+<line x1="4" y1="46" x2="997" y2="46" stroke="#919ba4" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="626" cy="20" r="5.6" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="641" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">LGB</text>
+<rect x="744.4" y="14.4" width="11.2" height="11.2" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="765" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">Flex_Far</text>
+<polygon points="867.4,25.6 874,12.4 880.6,25.6" fill="#00826b"/>
+<text x="889" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">SpareLR</text>
+<text x="6" y="78" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">加速度计 X</text>
+<line x1="158" y1="72" x2="571" y2="72" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="237.251" cy="62" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="78" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">19.19</text>
+<rect x="256.133" y="67" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="78" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">24.97</text>
+<polygon points="528.51,87 534.51,75 540.51,87" fill="#00826b"/>
+<text x="946" y="78" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">91.16</text>
+<text x="6" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">加速度计 Y</text>
+<line x1="158" y1="122" x2="571" y2="122" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="523.636" cy="112" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">88.53</text>
+<rect x="477.743" y="117" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">78.63</text>
+<polygon points="534.78,137 540.78,125 546.78,137" fill="#00826b"/>
+<text x="946" y="128" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">92.68</text>
+<text x="6" y="178" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">加速度计 Z</text>
+<line x1="158" y1="172" x2="571" y2="172" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="545.65" cy="162" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="178" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">93.86</text>
+<rect x="389.953" y="167" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="178" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">57.37</text>
+<polygon points="542.652,187 548.652,175 554.652,187" fill="#00826b"/>
+<text x="946" y="178" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">94.59</text>
+<text x="6" y="228" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">陀螺仪 X</text>
+<line x1="158" y1="222" x2="571" y2="222" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="4" y1="197" x2="997" y2="197" stroke="#919ba4" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="413.165" cy="212" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="228" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">61.78</text>
+<rect x="466.669" y="217" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="228" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">75.95</text>
+<polygon points="532.979,237 538.979,225 544.979,237" fill="#00826b"/>
+<text x="946" y="228" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">92.25</text>
+<text x="6" y="278" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">陀螺仪 Y</text>
+<line x1="158" y1="272" x2="571" y2="272" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="547.918" cy="262" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="278" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">94.41</text>
+<rect x="506.762" y="267" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="278" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">85.66</text>
+<polygon points="539.45,287 545.45,275 551.45,287" fill="#00826b"/>
+<text x="946" y="278" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">93.81</text>
+<text x="6" y="328" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">陀螺仪 Z</text>
+<line x1="158" y1="322" x2="571" y2="322" stroke="#dce1e5" stroke-width="1.2" stroke-dasharray="none"/>
+<circle cx="548.252" cy="312" r="5" fill="#ffffff" stroke="#48505a" stroke-width="1.9"/>
+<text x="698" y="328" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">94.49</text>
+<rect x="535.514" y="317" width="10" height="10" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="822" y="328" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">92.62</text>
+<polygon points="537.916,337 543.916,325 549.916,337" fill="#00826b"/>
+<text x="946" y="328" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">93.44</text>
+</svg>

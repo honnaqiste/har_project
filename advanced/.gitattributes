@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.npz binary
+*.gz binary
+*.png binary
+*.pdf binary
+*.zip binary
+# Preserve the original upstream BOM and line endings.
+inputs/subject_folds.csv binary
+*.docx binary

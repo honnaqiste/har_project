@@ -1,0 +1,2705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>人体活动识别 · 逐窗预测与模型比较</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1b2229;
+  --ink2: #384552;
+  --muted: #52606e;
+  --paper: #fff;
+  --border: #c5ced4;
+  --thin: #e2e6e9;
+  --blue: #14649b;
+  --blued: #125687;
+  --bluel: #eaf3fa;
+  --red: #b24a21;
+  --redd: #993d18;
+  --redl: #fbefe8;
+  --green: #00866b;
+  --font: Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --num: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 14px/1.65 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+p, .hint, .note, .notein {
+  text-wrap: pretty;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+button:hover,
+.mstat:hover,
+.prow:hover {
+  color: var(--blued);
+  background: var(--bluel);
+}
+button,
+select,
+input {
+  min-height: 35px;
+  border-radius: 0;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+select,
+input {
+  background: white;
+  max-width: 100%;
+  border: 1px solid #c5d3d7;
+  padding: 5px 10px;
+  min-width: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  background: none;
+  color: var(--muted);
+}
+b,
+strong {
+  font-weight: 650;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 650;
+}
+p {
+  overflow-wrap: anywhere;
+}
+small,
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 7px;
+}
+.num {
+  font-family: var(--num);
+  letter-spacing: -0.035em;
+}
+.good {
+  color: var(--blued);
+}
+.bad {
+  color: var(--redd);
+}
+.dim {
+  color: var(--muted);
+}
+.frame {
+  max-width: 1280px;
+  padding: 0 40px;
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.top,
+.nav,
+.brand,
+.row,
+.between,
+.spec,
+.legend,
+.index,
+.lock,
+.pills,
+.steps,
+.page,
+.topline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top,
+.between,
+.page,
+.topline {
+  justify-content: space-between;
+}
+.brand {
+  gap: 10px;
+  white-space: nowrap;
+}
+.brand strong {
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.brand .num {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.nav {
+  gap: 22px;
+}
+.nav button {
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 66px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 3px 7px 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nav button[aria-pressed='true'] {
+  color: var(--blued);
+  border-color: var(--blue);
+  font-weight: 680;
+}
+.lock {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--green);
+}
+main {
+  padding: 23px 0 20px;
+}
+main > .frame {
+  display: grid;
+  gap: 18px;
+}
+section,
+article,
+.wide,
+.pane,
+.band,
+.duo > *,
+.hero > *,
+.box {
+  min-width: 0;
+}
+.topline {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pills {
+  border: 1px solid var(--border);
+  gap: 0;
+}
+.pills button {
+  padding: 6px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 34px;
+  border-left: 1px solid var(--border);
+}
+.pills button:first-child {
+  border-left: none;
+}
+.pills button[aria-pressed='true'] {
+  color: var(--blued);
+  background: var(--bluel);
+  font-weight: 650;
+  box-shadow: inset 0 -2px var(--blue);
+}
+.pills button:hover {
+  color: var(--blued);
+}
+.band {
+  display: grid;
+  gap: 12px;
+}
+.note {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--muted);
+}
+.note strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.note i {
+  font-family: var(--num);
+  font-style: normal;
+  font-size: 12px;
+}
+.note.warn {
+  color: var(--redd);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  gap: 34px;
+  padding: 23px 0 10px;
+  border-top: 2px solid var(--ink);
+  align-items: center;
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.hero h1 {
+  margin: 7px 0 9px;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 580;
+}
+.hero h1 b {
+  font-weight: 650;
+}
+.hero h1 span {
+  color: var(--blue);
+}
+.hero h1 .increase {
+  color: var(--redd);
+}
+.hero p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.hero .num {
+  font-family: var(--font);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.bars {
+  display: grid;
+  gap: 12px;
+}
+.bars strong {
+  font-weight: 600;
+}
+.key {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+}
+.key i {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  background: var(--dot);
+  flex: none;
+}
+.key.circle i {
+  border-radius: 50%;
+}
+.key.hollow i {
+  border-radius: 50%;
+  border: 2px solid var(--dot);
+  background: transparent;
+}
+.key.stroke i {
+  height: 14px;
+  width: 2px;
+  margin: 0 4px;
+}
+.key i.hatch,
+.bar .hatch {
+  background: repeating-linear-gradient(135deg, var(--red), var(--red) 3px, #fff7 3px, #fff7 4px), var(--red);
+}
+.bar {
+  background: #f0f2f4;
+  height: 13px;
+  overflow: hidden;
+  display: flex;
+  margin: 5px 0;
+}
+.bar > span {
+  height: 100%;
+  background: var(--dot);
+  display: block;
+}
+.legend {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero .legend {
+  color: var(--muted);
+  gap: 6px 18px;
+}
+.hero .legend b {
+  color: var(--ink);
+}
+.between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.spec {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.spec label,
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.spec .hint {
+  margin: 0;
+}
+.spec .pills button {
+  padding-inline: 11px;
+}
+.spec select {
+  font-weight: 500;
+  max-width: 230px;
+}
+.btn {
+  border: 1px solid #c9d5d8;
+  background: white;
+  padding: 5px 12px;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  font-weight: 560;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.btn:hover {
+  color: var(--blued);
+  border-color: var(--blue);
+}
+.btn.strong {
+  background: var(--blued);
+  color: white;
+  border-color: var(--blued);
+}
+.btn.strong:hover {
+  background: var(--blued);
+}
+.pane {
+  background: white;
+  border-top: 1px solid var(--ink);
+  padding: 18px 0 10px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 36px;
+}
+.duo.equal {
+  grid-template-columns: 1fr 1fr;
+}
+.index {
+  align-items: baseline;
+  gap: 10px;
+}
+.index > span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  padding-right: 4px;
+}
+.subtle {
+  font-size: 12px;
+  color: var(--muted);
+}
+.compact {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 4px 9px;
+}
+.mline {
+  display: grid;
+  grid-template-columns: minmax(114px, 1.7fr) minmax(38px, 2fr) 53px 73px 69px;
+  gap: 6px;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+}
+.mline span:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.mstat {
+  font-size: 13px;
+  min-height: 37px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--thin);
+  padding: 0 4px;
+}
+.mstat.selected {
+  background: var(--bluel);
+  color: var(--blued);
+  font-weight: 650;
+}
+.mstat.origin {
+  color: var(--ink);
+  font-weight: 650;
+  background: #f0f2f4;
+}
+.mline .track {
+  background: #f0f2f4;
+  height: 9px;
+  border-radius: 0;
+  overflow: hidden;
+}
+.mline .track i {
+  display: block;
+  height: 100%;
+  background: #9aa9b4;
+  border-radius: 0;
+}
+.mstat.selected .track i {
+  background: var(--blue);
+}
+.mstat.origin .track i {
+  background: var(--ink2);
+}
+.head {
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  margin-top: 11px;
+  padding: 5px 4px;
+}
+.mstat .mtag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-right: 6px;
+}
+.notein {
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 11px 0 0;
+  line-height: 1.8;
+}
+.notein strong,
+.notein b {
+  color: var(--ink);
+}
+.heat {
+  display: grid;
+  grid-template-columns: 44px repeat(6, minmax(20px, 1fr));
+  gap: 4px;
+  align-items: stretch;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.heat span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.heat button {
+  font-size: 14px;
+  min-height: 42px;
+  border: 1px solid transparent;
+}
+.heat button:hover,
+.heat button[aria-pressed='true'] {
+  border-color: currentColor;
+  outline: 1px solid var(--blued);
+}
+.heat button:disabled {
+  opacity: 1;
+  background: #f6f8f9;
+  color: #727e89;
+  outline: none;
+  border-color: transparent;
+}
+.heat .axis {
+  color: var(--muted);
+  font-size: 11px;
+}
+.callout {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+}
+.callout strong {
+  font-size: 15px;
+}
+.scatter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
+  margin-top: 8px;
+}
+.ptable {
+  min-width: 0;
+}
+.prow {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42px minmax(25px, 1fr) 92px 50px;
+  gap: 10px;
+  align-items: center;
+  min-height: 29px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--thin);
+  text-align: right;
+  font-size: 12px;
+  padding: 3px 5px;
+}
+.prow > span:first-child {
+  text-align: left;
+}
+.prow .paxis {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.prow .paxis i {
+  display: block;
+  position: absolute;
+  background: #a3aeb8;
+  height: 2px;
+  top: -1px;
+}
+.prow .paxis i::before,
+.prow .paxis i::after {
+  content: '';
+  display: block;
+  position: absolute;
+  border: 2px solid white;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: -5px;
+}
+.prow .paxis i::before {
+  background: var(--ink2);
+  border-radius: 0;
+  left: var(--pre);
+}
+.prow .paxis i::after {
+  background: var(--blue);
+  right: var(--post);
+}
+.prow .paxis i.neg::after {
+  background: var(--red);
+}
+.prow .paxis i.even::before {
+  display: none;
+}
+.prow .paxis i.even::after {
+  background: white;
+  border-color: var(--ink2);
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  right: -4px;
+  box-sizing: border-box;
+}
+.prow.head {
+  border-color: var(--border);
+}
+.prow.head:hover {
+  background: none;
+  color: var(--muted);
+}
+.prow em,
+.tag {
+  font-style: normal;
+  border-radius: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  display: inline-block;
+  padding: 1px 7px;
+  text-align: center;
+}
+.prow em.good,
+.tag.good {
+  background: var(--bluel);
+}
+.prow em.bad,
+.tag.bad {
+  background: var(--redl);
+}
+.tag.dim {
+  background: #e9eff2;
+}
+.controls {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 15px 0 10px;
+}
+.controls > * {
+  font-size: 13px;
+}
+.scroll {
+  overflow-x: auto;
+  min-width: 0;
+  margin: 10px 0 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 13px;
+}
+th {
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+  color: var(--ink);
+}
+td,
+th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--thin);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+tbody tr:last-child td {
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:hover {
+  background: #f3f6f9;
+}
+td.hot {
+  color: var(--blued);
+  font-weight: 650;
+  background: #edf5fa;
+}
+.page,
+.steps {
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.empty {
+  padding: 24px 10px;
+  text-align: center;
+  color: var(--muted);
+  background: #f6f8f9;
+}
+.steps .btn {
+  font-size: 12px;
+  min-height: 30px;
+}
+footer {
+  padding: 0 0 30px;
+}
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.footer > p {
+  max-width: 870px;
+}
+.footer a {
+  color: var(--blued);
+  white-space: nowrap;
+}
+button[hidden] {
+  display: none;
+}
+.chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.chips button {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+.chips button[aria-pressed='true'] {
+  background: var(--bluel);
+  color: var(--blued);
+  font-weight: 650;
+  border-color: var(--blue);
+}
+.lineage {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.tile {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  color: var(--ink);
+  border-top: 4px solid #9daeba;
+  background: #f5f7f8;
+}
+.tile.ok {
+  background: #f3f7fb;
+  border-top-color: var(--blue);
+}
+.tile.fail {
+  background: #fef4ef;
+  border-top-color: var(--red);
+}
+.tile:hover,
+.tile[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.tile span,
+.tile strong {
+  display: block;
+}
+.tile .num {
+  font-size: 12px;
+}
+.tile strong {
+  font-size: 15px;
+  margin: 4px 0;
+}
+.tile small {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.case {
+  border-left: 2px solid var(--blue);
+  padding: 3px 14px;
+  margin-top: 12px;
+  line-height: 1.9;
+}
+.cal-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 10px;
+}
+.cal-plots figure {
+  font-size: 13px;
+}
+.cal-plots figcaption {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.cal-plots .between {
+  padding: 0 2px;
+}
+.cal-plots .between span {
+  font-variant-numeric: tabular-nums;
+}
+.cal-plots figure:last-child strong {
+  color: var(--blue);
+}
+.cal-plots + p {
+  margin-top: 12px;
+}
+.duo.equal .scroll td,
+.duo.equal .scroll th {
+  padding-inline: 8px;
+}
+.chartsvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+}
+@media (max-width: 1100px) {
+  .frame {
+    padding: 0 24px;
+  }
+  .pane {
+    padding-top: 16px;
+  }
+  .mline {
+    grid-template-columns: 121px minmax(27px, 1fr) 42px 73px 62px;
+    gap: 4px;
+  }
+  .duo {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .hero {
+    gap: 20px;
+    padding: 20px 0 10px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .lineage {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 970px) {
+  .duo,
+  .duo.equal {
+    grid-template-columns: 1fr;
+  }
+  .lock {
+    display: none;
+  }
+  .scatter {
+    gap: 0 20px;
+  }
+  .lineage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mline {
+    grid-template-columns: minmax(122px, 1fr) 2fr 52px 88px 78px;
+  }
+  .spec {
+    gap: 8px;
+  }
+  .spec select {
+    max-width: 205px;
+  }
+  .frame {
+    padding: 0 21px;
+  }
+}
+@media (max-width: 770px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .bars {
+    border-top: 1px solid var(--thin);
+    padding-top: 13px;
+  }
+  .scatter {
+    grid-template-columns: 1fr;
+  }
+  .ptable + .ptable .head {
+    display: none;
+  }
+  .top {
+    display: block;
+    padding-top: 13px;
+  }
+  .brand {
+    justify-content: center;
+  }
+  .nav {
+    justify-content: center;
+    gap: 18px;
+  }
+  .nav button {
+    min-height: 45px;
+    font-size: 14px;
+  }
+  .pills {
+    width: 100%;
+  }
+  .pills button {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    padding: 6px;
+  }
+  .spec {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .spec label {
+    flex: auto;
+    min-width: 120px;
+  }
+  .spec select {
+    flex: 1;
+    min-width: 0;
+  }
+  .note {
+    font-size: 12px;
+    display: block;
+  }
+  .note strong {
+    margin-right: 6px;
+    white-space: normal;
+  }
+  .lineage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .duo.equal .miniGuide {
+    display: none;
+  }
+  .duo.equal .scroll td,
+  .duo.equal .scroll th {
+    padding-inline: 5px;
+  }
+  .cal-plots {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 18px auto;
+  }
+  .cal-plots figure + figure {
+    border-top: 1px solid var(--thin);
+    padding-top: 14px;
+  }
+  .pills button {
+    padding-inline: 4px;
+  }
+  .frame {
+    padding: 0 12px;
+  }
+  .nav {
+    gap: 9px;
+    justify-content: space-between;
+  }
+  .nav button {
+    padding: 3px 2px 0;
+    font-size: 13px;
+  }
+  .hero {
+    padding: 14px 0 6px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .hero h1 {
+    font-size: 24px;
+    text-wrap: balance;
+  }
+  .hero h1 > span {
+    white-space: nowrap;
+  }
+  .pane {
+    padding: 14px 0 8px;
+  }
+  .pane h2 {
+    font-size: 17px;
+  }
+  .pane .index {
+    gap: 6px;
+  }
+  .mline {
+    grid-template-columns: minmax(94px, 1fr) minmax(26px, 0.46fr) 38px 59px 49px;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .mstat .mtag {
+    font-size: 10px;
+    margin-right: 3px;
+  }
+  .heat {
+    grid-template-columns: 36px repeat(6, minmax(20px, 1fr));
+    gap: 3px;
+    font-size: 11px;
+  }
+  .heat button {
+    font-size: 12px;
+  }
+  .lineage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prow {
+    gap: 6px;
+    grid-template-columns: 36px minmax(25px, 1fr) 77px 45px;
+  }
+  .spec .pills button,
+  .pills button {
+    font-size: 12px;
+    padding: 6px 2px;
+  }
+  .pills {
+    gap: 0;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls select {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  .spec label {
+    flex-basis: 100%;
+  }
+  .spec select {
+    max-width: none;
+  }
+  .spec .vs {
+    display: none;
+  }
+  main {
+    padding-top: 15px;
+  }
+  main > .frame {
+    gap: 12px;
+  }
+  .footer {
+    display: block;
+  }
+  .footer a {
+    margin-top: 9px;
+    display: inline-block;
+  }
+}
+@media (max-width: 370px) {
+  .duo.equal .scroll td,
+  .duo.equal .scroll th {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #partSel:has(button:nth-child(4)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #partSel button:nth-child(3) {
+    border-left: none;
+  }
+  #partSel button:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: white;
+  }
+  .frame {
+    padding: 0;
+  }
+  .pane,
+  .hero,
+  .tile {
+    break-inside: avoid;
+  }
+  .btn,
+  .nav,
+  .lock,
+  .footer a,
+  .steps {
+    display: none;
+  }
+  .top {
+    padding-bottom: 12px;
+  }
+  .pane {
+    border-top: 1px solid var(--ink);
+  }
+  .lineage {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.scroll td:first-child,
+.scroll th:first-child {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 var(--thin);
+}
+.scroll td:first-child {
+  background: white;
+}
+.scroll td,
+.scroll th {
+  font-variant-numeric: tabular-nums;
+}
+.scroll tbody tr:hover td:first-child {
+  background: #f3f6f9;
+}
+.miniGuide {
+  display: none;
+}
+.cal-hero {
+  display: grid;
+  gap: 8px;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.checks div {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+.checks b {
+  display: block;
+  font-size: 19px;
+}
+.checks span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.calPeople {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 28px;
+  margin-top: 10px;
+}
+.calRow {
+  display: grid;
+  grid-template-columns: 36px minmax(24px, 1fr) 61px 67px;
+  gap: 6px;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  padding: 7px 3px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--thin);
+  font-size: 12px;
+}
+.calRow span:first-child {
+  text-align: left;
+}
+.calRow i {
+  height: 10px;
+  display: block;
+  border-radius: 0;
+}
+.calRow .policy {
+  position: relative;
+  background: #e4ebed;
+}
+.calRow .policy i {
+  background: var(--blue);
+}
+.calRow .policy::after {
+  content: '';
+  position: absolute;
+  left: var(--goal);
+  top: -3px;
+  height: 16px;
+  width: 2px;
+  background: var(--red);
+}
+@media (max-width: 1100px) {
+  .calPeople {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .calPeople {
+    grid-template-columns: 1fr;
+  }
+  .checks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .miniGuide {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .scroll td,
+  .scroll th {
+    padding: 7px 9px;
+  }
+}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="frame top">
+ <div class="brand"><strong>人体活动识别</strong><span class="num">题 23</span></div>
+ <nav class="nav" aria-label="分析内容">
+  <button data-mode="pair">模型比较</button>
+  <button data-mode="line">错例追踪</button>
+  <button data-mode="cal">置信度与暂缓</button>
+ </nav>
+ <span class="lock"><i class="dot"></i>离线查看</span>
+ </div>
+</header>
+<main><div class="frame" id="content"><noscript>请在支持 JavaScript 的浏览器中打开查看器。所有数据已嵌入页面。</noscript></div></main>
+<footer><div class="frame"><div class="footer">
+<p id="foot">相邻窗口可能包含相同的采样点，不能当作独立观测。切换选项只会重新汇总已有预测，不会重训模型或重新确定阈值。</p><a href="#top">回到顶部 ↑</a>
+</div></div></footer>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+
+// Evidence is embedded by explore.py as JSON. No sensor files or server are needed.
+const D = JSON.parse(document.getElementById('source').textContent);
+const $ = (id) => document.getElementById(id),
+  html = (id, v) => ($(id).innerHTML = v);
+const LABEL = ['', '步行', '上楼', '下楼', '静坐', '站立', '躺卧'],
+  classes = [1, 2, 3, 4, 5, 6];
+const ROUTE = { uci: '官方特征表', raw3: '连续三秒窗', bridge: '重接三秒窗' };
+const PART = { cv: '按人五折', loso: '逐人留一', hard: '同时留出三人', review: '原测试集复核' };
+const notes = {
+  uci: 'UCI 240 的每个窗口含 128 个采样点，时长 2.56 秒，直接使用官方提供的 561 维特征。',
+  raw3: '从 UCI 341 的连续信号中截取 150 个采样点，计算 561 个特征。各阶段的特征定义有所不同。',
+  bridge: '保留 UCI 240 原窗口的 128 个采样点，再接上 22 个实测点。两种三秒窗来自同一批受试者。',
+};
+const PARTNOTE = {
+  cv: '受试者分为五组，每次留出一组用于评价。开发集结果曾用于模型设计。',
+  loso: '每次留出一人，其余 20 人用于训练。内层选模只在已有候选中进行。',
+  hard: '根据早期分析，同时留出 S5、S6 和 S7，考察模型对这三人的识别表现。',
+  review: '开发时已查看过这 9 人的结果，本次只作复核。',
+};
+const C = {
+  slate: '#98a5af',
+  ink: '#384552',
+  blue: '#14649b',
+  red: '#b24a21',
+};
+const aliases = {
+  LGB: 'LightGBM',
+  LR: '逻辑回归',
+  RF: '随机森林',
+  Hard: '硬投票',
+  Soft: '软投票',
+  Weighted: '加权融合',
+  Stack: '堆叠',
+  Final: '分层专家',
+  Nested4: '内层选模',
+  Nested5: '原特征选模',
+  Nested6: '内层选模（全组）',
+  Nested7: '内层选模（6 项）',
+  Fixed5: '原特征固定模型',
+  VNested: '新特征选模',
+  VOnlyD: '仅更换动态特征',
+  VOnlyS: '仅更换坐站特征',
+  NoIncrement: '去除多尺度增量',
+  NoExtraGyro: '去除陀螺仪子组',
+  NoLocal: '去除局部统计',
+  NoHard: '取消误判加权',
+  NoShift: '取消平移增强',
+  Compact: '内层选模（精简）',
+};
+const stage = (k) =>
+  k.startsWith('archive_')
+    ? '原仓库'
+    : 'SVM LR LGB RF KNN Hard Soft Weighted Stack'.split(' ').includes(k)
+      ? 'Ⅲ'
+      : 'FlatAlign FlatAug Primary Final Nested4'.split(' ').includes(k)
+        ? 'Ⅳ'
+        : 'Fixed5 Nested5 VFlat VReg VOnlyD VOnlyS Spectrum VNested'.split(' ').includes(k)
+          ? 'Ⅴ'
+          : 'QSmooth ABC Quartet Compact Nested6 NoNew OldOnly NoIncrement NoExtraGyro NoLocal NoHard NoShift'
+                .split(' ')
+                .includes(k)
+            ? 'Ⅵ'
+            : 'Ⅶ';
+const title = (k) => aliases[k.replace('archive_', '')] || k.replace('archive_', '');
+const label = (k) => stage(k) + ' · ' + title(k);
+const uniq = (a) => [...new Set(a)].sort((x, y) => x - y),
+  count = (a, fn) => a.reduce((n, r) => n + Number(fn(r)), 0);
+const fmt = (x) => Number(x).toLocaleString('zh-CN'),
+  pc = (a, n = 1, d = 2) => (n ? ((100 * a) / n).toFixed(d) + '%' : '—');
+const signed = (x, d = 0) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d);
+const btn = (name, txt, css = '') =>
+  '<button class="btn ' + css + '" id="' + name + '">' + txt + '</button>';
+const down = (name, txt = '导出 CSV') =>
+  btn(
+    name,
+    '<svg width="14" height="15" viewBox="0 0 16 16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.7" d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/></svg>' +
+      txt,
+  );
+const head = (n, t) => '<div class="index"><span>' + n + '</span><h2>' + t + '</h2></div>';
+const key = (c, t, shape = '') =>
+  '<span class="key ' + shape + '"><i class="' + (shape === 'stripe' ? 'hatch' : '') +
+  '" style="--dot:' + c + '"></i>' + t + '</span>';
+const tip = (s) => '<p class="hint">' + s + '</p>';
+const tagged = (txt, cls = 'dim') => '<span class="tag ' + cls + '">' + txt + '</span>';
+const option = (id, v, keys, format, l) =>
+  '<select aria-label="' +
+  l +
+  '" id="' +
+  id +
+  '">' +
+  keys
+    .map(
+      (k) =>
+        '<option value="' +
+        k +
+        '" ' +
+        (String(v) === String(k) ? 'selected' : '') +
+        '>' +
+        format(k) +
+        '</option>',
+    )
+    .join('') +
+  '</select>';
+const tabs = (id, v, keys, map) =>
+  '<div class="pills" id="' +
+  id +
+  '">' +
+  keys
+    .map(
+      (k) =>
+        '<button aria-pressed="' + (k === v) + '" data-value="' + k + '">' + map[k] + '</button>',
+    )
+    .join('') +
+  '</div>';
+const axis = (a, b) =>
+  '<strong class="num">' + a + '</strong> → <strong class="num">' + b + '</strong>';
+const table = (hdr, rows) =>
+  '<div class="miniGuide">左右滑动表格可查看全部列。</div><div class="scroll"><table><thead><tr>' +
+  hdr.map((t) => '<th scope="col">' + t + '</th>').join('') +
+  '</tr></thead><tbody>' +
+  rows.map((r) => '<tr>' + r.map((t) => '<td>' + t + '</td>').join('') + '</tr>').join('') +
+  '</tbody></table></div>';
+const meter = (caption, amt, top, max, units) =>
+  '<div><div class="between"><strong>' +
+  caption +
+  '</strong><span>' +
+  top +
+  '</span></div><div class="bar">' +
+  amt
+    .map(
+      ([n, c]) =>
+        '<span class="' + (c === C.red ? 'hatch' : '') + '" style="--dot:' +
+        c +
+        ';width:' +
+        (100 * n) / Math.max(1, max) +
+        '%" title="' +
+        n +
+        units +
+        '"></span>',
+    )
+    .join('') +
+  '</div></div>';
+const states = {
+  pair: {
+    track: 'raw3',
+    split: 'cv',
+    base: 'LGB',
+    target: 'Flex_Far',
+    full: false,
+    side: 'target',
+    sort: 'id',
+  },
+  line: { track: 'uci', split: 'review', cohort: 'all5' },
+  cal: { track: 'raw3', split: 'cv', budget: '95', method: 'temp' },
+};
+let mode = 'pair',
+  s = states[mode],
+  current,
+  rows,
+  listRows,
+  listing,
+  focusFilters = {},
+  listPage = 0;
+const hasCal = Object.keys(D).some((x) => x.startsWith('calibration.'));
+document.querySelector('[data-mode=cal]').hidden = !hasCal;
+const groupID = (track = s.track, split = s.split) =>
+  (mode === 'pair' ? '' : mode === 'line' ? 'lineage.' : 'calibration.') + track + '.' + split;
+function read() {
+  current = D[groupID()];
+  rows = current.rows.map((arr) => Object.fromEntries(current.fields.map((k, j) => [k, arr[j]])));
+}
+function download(file, fields, records) {
+  const csv = [fields, ...records.map((r) => fields.map((c) => r[c]))]
+    .map((row) => row.map((v) => '"' + String(v ?? '').replaceAll('"', '""') + '"').join(','))
+    .join('\r\n');
+  const url = URL.createObjectURL(
+      new Blob(['\ufeff', csv, '\r\n'], { type: 'text/csv;charset=utf-8' }),
+    ),
+    a = document.createElement('a');
+  a.href = url;
+  a.download = 'har23_' + mode + '_' + s.track + '_' + s.split + '_' + file + '.csv';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+function change(id, fun) {
+  $(id).onchange = (e) => fun(e.target.value);
+}
+function actions(id, selector, fun) {
+  $(id)
+    .querySelectorAll(selector)
+    .forEach((b) => (b.onclick = () => fun(b.dataset.value, b)));
+}
+function defaults() {
+  if (mode !== 'pair') return;
+  if (s.track === 'uci') {
+    s.base = 'SVM';
+    s.target = 'Soft';
+  } else {
+    s.base = ['hard', 'loso'].includes(s.split) ? 'Quartet' : 'LGB';
+    s.target = 'Flex_Far';
+  }
+  s.full = false;
+  s.side = 'target';
+}
+
+// Rebuild the current partition before recomputing any display statistic.
+function begin() {
+  s = states[mode];
+  const routes = Object.keys(ROUTE).filter((t) => Object.keys(PART).some((p) => D[groupID(t, p)]));
+  if (!routes.includes(s.track)) s.track = routes[0];
+  const parts = Object.keys(PART).filter((p) => D[groupID(s.track, p)]);
+  if (!parts.includes(s.split)) s.split = parts[0];
+  read();
+  focusFilters = {};
+  listPage = 0;
+  document
+    .querySelectorAll('[data-mode]')
+    .forEach((el) => el.setAttribute('aria-pressed', el.dataset.mode === mode));
+  let origin =
+    mode === 'line'
+      ? '<b>原窗口（2.56 秒）与重接三秒窗</b>'
+      : tabs('sourceSel', s.track, routes, ROUTE);
+  html(
+    'content',
+    '<section class="band"><div class="topline">' +
+      origin +
+      tabs('partSel', s.split, parts, PART) +
+      '</div><div class="note ' +
+      (s.split === 'review' ? 'warn' : '') +
+      '"><strong>' +
+      fmt(rows.length) +
+      ' 窗 · ' +
+      uniq(rows.map((r) => r.subject)).length +
+      ' 人</strong><span>' +
+      (mode === 'line' ? '起点相同，按官方特征表行号核对受试者、活动标签和数据划分。' : notes[s.track]) +
+      PARTNOTE[s.split] +
+      '</span></div></section><div id="work" style="display:contents"></div>',
+  );
+  if ($('sourceSel'))
+    actions('sourceSel', 'button', (k) => {
+      s.track = k;
+      defaults();
+      begin();
+    });
+  actions('partSel', 'button', (k) => {
+    s.split = k;
+    defaults();
+    begin();
+  });
+  if (mode === 'pair') renderPair();
+  else if (mode === 'line') renderLine();
+  else renderCal();
+}
+document.querySelectorAll('[data-mode]').forEach(
+  (b) =>
+    (b.onclick = () => {
+      mode = b.dataset.mode;
+      begin();
+    }),
+);
+const changes = { corrected: '纠正的误判', new: '新增的误判', bothwrong: '均误判', right: '均正确' };
+function status(r) {
+  return r[s.base] === r.y
+    ? r[s.target] === r.y
+      ? 'right'
+      : 'new'
+    : r[s.target] === r.y
+      ? 'corrected'
+      : 'bothwrong';
+}
+const category = (x, c) => tagged(x, c === 1 ? 'good' : c === -1 ? 'bad' : 'dim');
+const keySort = (a, b) => a.subject - b.subject;
+
+// Shared paginated detail view. Filters never modify a parent metric or the classifier.
+function renderLedger({ data, headers, cols, filters, tipText, defaultValue = {}, exportKeys }) {
+  const scope = 'ledger';
+  html(
+    scope,
+    '<div class="between">' +
+      head(mode === 'line' ? (s.cohort === 'all5' ? 'c' : 'b') : 'd', '逐窗预测') +
+      down('exportCases', '导出筛选结果') +
+      '</div>' +
+      tip(tipText + '筛选只影响此表及其导出结果。') +
+      '<div class="controls" id="filters"></div><div id="viewRows"></div>',
+  );
+  listing = { data, headers, cols, filters, exportKeys };
+  focusFilters = { ...defaultValue };
+  listPage = 0;
+  $('exportCases').onclick = () => download('windows', exportKeys, listRows);
+  drawFilters();
+}
+function drawFilters() {
+  const { filters } = listing;
+  const select = (k, items, all, labels) =>
+    option(
+      'f_' + k,
+      focusFilters[k] || '',
+      ['', ...items],
+      (v) => (v === '' ? all : labels(v)),
+      all,
+    );
+  const vals = filters.map((f) => select(...f)).join('');
+  html('filters', vals + btn('clearCases', '重置筛选', 'compact'));
+  for (const [k] of filters)
+    change('f_' + k, (v) => {
+      focusFilters[k] = v;
+      listPage = 0;
+      showRows();
+    });
+  $('clearCases').onclick = () => {
+    focusFilters = {};
+    listPage = 0;
+    drawFilters();
+  };
+  showRows();
+}
+function jump(filters) {
+  focusFilters = { ...filters };
+  listPage = 0;
+  drawFilters();
+  $('ledger').scrollIntoView({ block: 'start' });
+  $('ledger').focus({ preventScroll: true });
+}
+function showRows() {
+  const { data, headers, cols, filters } = listing;
+  listRows = data.filter((r) =>
+    filters.every(([k]) => !focusFilters[k] || String(r[k]) === String(focusFilters[k])),
+  );
+  const n = listRows.length,
+    perPage = 12,
+    m = Math.max(1, Math.ceil(n / perPage));
+  listPage = Math.min(m - 1, Math.max(0, listPage));
+  const at = listPage * perPage;
+  const nav =
+    '<div class="page"><span aria-live="polite">' +
+    (n ? fmt(at + 1) + '–' + fmt(Math.min(at + perPage, n)) + ' / ' : '') +
+    fmt(n) +
+    ' 窗 · 筛选前 ' +
+    fmt(data.length) +
+    ' 窗</span><div class="steps">' +
+    btn('first', '首页') +
+    btn('prev', '上页') +
+    '<span class="num">' +
+    (listPage + 1) +
+    ' / ' +
+    m +
+    '</span>' +
+    btn('next', '下页') +
+    btn('last', '末页') +
+    '</div></div>';
+  html(
+    'viewRows',
+    (n
+      ? table(headers, listRows.slice(at, at + perPage).map(cols))
+      : '<div class="empty">没有符合条件的窗口。请调整或重置筛选条件。</div>') + nav,
+  );
+  $('first').disabled = $('prev').disabled = listPage === 0;
+  $('next').disabled = $('last').disabled = listPage === m - 1;
+  $('exportCases').disabled = !n;
+  for (const [k, p] of Object.entries({
+    first: 0,
+    prev: listPage - 1,
+    next: listPage + 1,
+    last: m - 1,
+  })) {
+    $(k).onclick = () => {
+      listPage = p;
+      showRows();
+    };
+  }
+}
+const commonFilters = (a) => [
+  ['subject', uniq(a.map((r) => r.subject)), '全部受试者', (v) => 'S' + v],
+  ['y', classes, '全部实际活动', (v) => '实际 · ' + LABEL[v]],
+];
+function stats(data, k) {
+  const cm = classes.map(() => classes.map(() => 0));
+  let errors = 0;
+  data.forEach((r) => {
+    cm[r.y - 1][r[k] - 1]++;
+    if (r.y !== r[k]) errors++;
+  });
+  const f1 =
+    cm.reduce(
+      (z, r, i) =>
+        z +
+        (2 * r[i]) / Math.max(1, r.reduce((x, y) => x + y, 0) + cm.reduce((x, y) => x + y[i], 0)),
+      0,
+    ) / 6;
+  return { errors, n: data.length, acc: 1 - errors / data.length, f1, ss: cm[3][4] + cm[4][3], cm };
+}
+function groupPeople(data) {
+  const groups = {};
+  for (const r of data) (groups[r.subject] ??= []).push(r);
+  return Object.entries(groups).map(([x, v]) => [Number(x), v]);
+}
+let people, summary;
+
+// Within-protocol paired analysis. Never compare record offsets from different tracks.
+function renderPair() {
+  const { models } = current;
+  if (!models.includes(s.target)) s.target = models.includes('Flex_Far') ? 'Flex_Far' : 'Soft';
+  if (!models.includes(s.base) || s.base === s.target)
+    s.base = (s.track === 'uci' ? ['SVM', 'LGB'] : ['LGB', 'Quartet', 'QSmooth']).find(
+      (k) => models.includes(k) && k !== s.target,
+    );
+  const { base: a, target: b } = s;
+  people = groupPeople(rows);
+  summary = Object.fromEntries(
+    models.map((k) => [
+      k,
+      {
+        ...stats(rows, k),
+        personF1: people.reduce((n, [, arr]) => n + stats(arr, k).f1, 0) / people.length,
+      },
+    ]),
+  );
+  const l = summary[a],
+    r = summary[b];
+  const both = count(rows, (x) => status(x) === 'bothwrong'),
+    won = l.errors - both,
+    lost = r.errors - both,
+    delta = l.errors - r.errors;
+  const scale = Math.max(l.errors, r.errors);
+  const synopsis =
+    '<section class="hero"><div><div class="eyebrow">' +
+    ROUTE[s.track] +
+    '　 /　' +
+    PART[s.split] +
+    '　/　全部窗口</div><h1>' +
+    (delta === 0 ? '两种模型均误判 <b>' + fmt(r.errors) + '</b> 个窗口'
+      : '误判数从 <b>' + fmt(l.errors) + '</b>' +
+        (delta > 0 ? ' 降至 <span>' : ' 升至 <span class="increase">') +
+        '<b>' + fmt(r.errors) + '</b></span>') +
+    '</h1><p>准确率 ' +
+    axis(pc(l.acc, 1, 4), pc(r.acc, 1, 4)) +
+    '<br>坐站互判 ' +
+    axis(l.ss, r.ss) +
+    ' 窗</p></div><div class="bars">' +
+    meter(
+      '参照　' + label(a),
+      [
+        [both, C.slate],
+        [won, C.blue],
+      ],
+      l.errors + ' 次误判',
+      scale,
+      ' 窗',
+    ) +
+    meter(
+      '对比　' + label(b),
+      [
+        [both, C.slate],
+        [lost, C.red],
+      ],
+      r.errors + ' 次误判',
+      scale,
+      ' 窗',
+    ) +
+    '<div class="legend">' +
+    key(C.slate, '共同误判 <b>' + both + '</b>') +
+    key(C.blue, '纠正 <b>' + won + '</b>') +
+    key(C.red, '新增误判 <b>' + lost + '</b>', 'stripe') +
+    '</div></div></section>';
+  const controls =
+    '<section class="between"><div class="spec"><label>参照' +
+    option('base', a, models, label, '参照模型') +
+    '</label><button aria-label="交换参照和对比模型" class="btn vs" id="swap">⇄</button><label>对比' +
+    option('target', b, models, label, '对比模型') +
+    '</label></div>' +
+    down('expPair', '导出模型汇总') +
+    '</section>';
+  html(
+    'work',
+    controls +
+      synopsis +
+      '<div class="duo"><article id="models" class="pane"></article><article id="matrix" class="pane"></article></div><section id="persons" class="pane"></section><section id="ledger" tabindex="-1" class="pane"></section>',
+  );
+  function swap() {
+    [s.base, s.target] = [b, a];
+    renderPair();
+  }
+  change('base', (k) => {
+    if (k === b) swap();
+    else {
+      s.base = k;
+      renderPair();
+    }
+  });
+  change('target', (k) => {
+    if (k === a) swap();
+    else {
+      s.target = k;
+      renderPair();
+    }
+  });
+  $('swap').onclick = swap;
+  $('expPair').onclick = () =>
+    download(
+      'models',
+      ['track', 'split', 'model', 'n', 'errors', 'acc', 'macro_f1', 'person_f1', 'sitstand'],
+      models.map((model) => {
+        const z = summary[model];
+        return {
+          track: s.track,
+          split: s.split,
+          model,
+          n: z.n,
+          errors: z.errors,
+          acc: z.acc,
+          macro_f1: z.f1,
+          person_f1: z.personF1,
+          sitstand: z.ss,
+        };
+      }),
+    );
+  renderModels();
+  renderMatrix();
+  renderPersons();
+  const cases = rows.map((r) => ({
+    ...r,
+    track: s.track,
+    split: s.split,
+    base: a,
+    target: b,
+    pred_base: r[a],
+    pred_target: r[b],
+    status: status(r),
+    affected: status(r) === 'right' ? 'no' : 'yes',
+  }));
+  const extras =
+    s.track === 'raw3'
+      ? ['experiment', 'start0', 'stop0']
+      : s.track === 'bridge'
+        ? ['next_row']
+        : [];
+  const rowMeta = (x) =>
+    x.experiment != null
+      ? 'E' + x.experiment + ' · [' + x.start0 + ', ' + x.stop0 + ')'
+      : x.next_row != null
+        ? x.row + ' + ' + x.next_row
+        : '#' + x.row;
+  renderLedger({
+    data: cases,
+    filters: [
+      ...commonFilters(cases),
+      ['status', Object.keys(changes), '所有预测结果', (v) => changes[v]],
+      ['pred_base', classes, '参照预测', (v) => '参照 · ' + LABEL[v]],
+      ['pred_target', classes, '对比预测', (v) => '对比 · ' + LABEL[v]],
+      ['affected', ['yes'], '所有窗口', () => '至少一个模型误判'],
+    ],
+    headers: [
+      '行号',
+      '受试者',
+      '实际活动',
+      '参照 · ' + title(a),
+      '对比 · ' + title(b),
+      '变化',
+      s.track === 'raw3' ? '实验 · 采样区间' : s.track === 'bridge' ? '重接所用行号' : '原表行',
+    ],
+    cols: (x) => [
+      x.row,
+      'S' + x.subject,
+      LABEL[x.y],
+      LABEL[x[a]],
+      LABEL[x[b]],
+      category(changes[x.status], x.status === 'corrected' ? 1 : x.status === 'new' ? -1 : 0),
+      rowMeta(x),
+    ],
+    tipText:
+      '默认列出至少一个模型误判的窗口。' +
+      (s.track === 'raw3'
+        ? '采样点从 0 开始编号，区间不含右端点。'
+        : s.track === 'bridge'
+          ? '行号沿用官方特征表的起始行。'
+          : '按原表行号显示。'),
+    defaultValue: { affected: 'yes' },
+    exportKeys: [
+      'track',
+      'split',
+      'row',
+      'subject',
+      'fold',
+      'y',
+      ...extras,
+      'base',
+      'target',
+      'pred_base',
+      'pred_target',
+      'status',
+    ],
+  });
+}
+function renderModels() {
+  const { models } = current,
+    short = [
+      'archive_SVM',
+      'SVM',
+      'LGB',
+      'Soft',
+      'Weighted',
+      'Final',
+      'VFlat',
+      'Spectrum',
+      'QSmooth',
+      'Quartet',
+      'Flex_Far',
+      'Nested7',
+    ];
+  const subset = models.filter((k) => short.includes(k) || k === s.base || k === s.target);
+  const list = s.full || models.length < 12 ? models : subset,
+    max = Math.max(1, ...list.map((k) => summary[k].errors));
+  const hdr =
+    '<div class="mline head"><span>阶段 · 模型</span><span></span><span>误判数</span><span>准确率</span><span>人均 F1</span></div>';
+  const modelRows = list
+    .map((k) => {
+      const t = summary[k],
+        cls = k === s.base ? 'origin' : k === s.target ? 'selected' : '';
+      return (
+        '<button class="mline mstat ' +
+        cls +
+        '" data-value="' +
+        k +
+        '" aria-label="选择 ' +
+        label(k) +
+        ' 作为对比" title="' +
+        k +
+        ' · 六类宏 F1 ' +
+        pc(t.f1) +
+        '"><span><span class="mtag ' +
+        (stage(k) === '原仓库' ? 'archived' : '') +
+        '">' +
+        stage(k) +
+        '</span>' +
+        title(k) +
+        '</span><span class="track"><i style="width:' +
+        (100 * t.errors) / max +
+        '%"></i></span><span>' +
+        t.errors +
+        '</span><span>' +
+        pc(t.acc, 1, 4) +
+        '</span><span>' +
+        pc(t.personF1) +
+        '</span></button>'
+      );
+    })
+    .join('');
+  const changeable = models.length >= 12 && models.length > subset.length;
+  html(
+    'models',
+    '<div class="between">' +
+      head('a', '各模型的识别结果') +
+      (changeable
+        ? btn('allModels', s.full ? '只看主要模型' : '展开 ' + models.length + ' 项', 'compact')
+        : '') +
+      '</div>' +
+      tip('点击模型名称可切换对比模型。人均 F1 是各受试者六类活动宏 F1 的平均值。') +
+      hdr +
+      modelRows +
+      '<div class="notein">' +
+      (s.track === 'uci'
+        ? s.split === 'review'
+          ? '“原仓库”指第二位成员保存的预测，Ⅲ 代表第三阶段重新训练的模型。原仓库硬投票以三票为多数，未达到多数时采用 SVM 的预测。'
+          : '第三阶段沿用第一位成员的模型配置和第二位成员的受试者分组，重新训练各模型。'
+        : '罗马数字表示研究阶段。标有“选模”的方案在外层训练集内比较候选模型。各阶段还调整了特征，性能差异不能完全归因于分类器。') +
+      '</div>',
+  );
+  if (changeable)
+    $('allModels').onclick = () => {
+      s.full = !s.full;
+      renderModels();
+    };
+  actions('models', 'button[data-value]', (k) => {
+    if (k === s.base) s.base = s.target;
+    s.target = k;
+    renderPair();
+  });
+}
+
+// Only report precomputed person-level bootstrap intervals; handle swapped references.
+function deltaInterval() {
+  const ints = current.intervals || {},
+    pos = ints[s.base + '/' + s.target],
+    rev = ints[s.target + '/' + s.base];
+  const d = (summary[s.target].acc - summary[s.base].acc) * 100;
+  const txt = pos || rev ? pos || [-rev[0], -rev[2], -rev[1], -rev[3], -rev[5], -rev[4]] : null;
+  const prefix = '<div class="notein"><b>准确率变化　' + signed(d, 3) + ' 个百分点</b>';
+  if (!txt) return prefix + '<br>这组模型未计算配对区间。</div>';
+  if (Math.abs(txt[0] - d) > 1e-7) throw Error('原表与配对区间不匹配');
+  return (
+    prefix +
+    '<br>按受试者配对重采样 20,000 次，95% 区间为 [' +
+    signed(txt[1], 3) +
+    ', ' +
+    signed(txt[2], 3) +
+    '] 个百分点。' +
+    (txt[1] <= 0 && txt[2] >= 0 ? '区间包含零。' : '') +
+    '该区间描述受试者构成变化的影响，不含重新训练或选模的不确定性。</div>'
+  );
+}
+function renderMatrix() {
+  const model = s[s.side],
+    m = summary[model];
+  let v =
+    '<span class="axis">实际↓<br>预测→</span>' +
+    LABEL.slice(1)
+      .map((t) => '<span>' + t + '</span>')
+      .join('');
+  const high = Math.max(1, ...m.cm.flatMap((r, i) => r.filter((_, j) => i !== j)));
+  m.cm.forEach((r, i) => {
+    v += '<span>' + LABEL[i + 1] + '</span>';
+    r.forEach((n, j) => {
+      // Cap the orange scale at the largest off-diagonal count in this matrix.
+      const ratio = n / high;
+      const bg = i === j ? '#e9f2fa'
+        : ratio > .75 ? '#b24a21'
+        : ratio > .5 ? '#df8e67'
+        : ratio > .25 ? '#efb496'
+        : ratio > .1 ? '#f7d5c1' : '#fceee6';
+      const fg = i === j ? '#125687' : ratio > .75 ? '#fff' : '#442212';
+      v +=
+        '<button aria-label="' +
+        LABEL[i + 1] +
+        '预测为' +
+        LABEL[j + 1] +
+        '，' +
+        n +
+        ' 窗" ' +
+        (n ? 'style="background:' + bg + ';color:' + fg + '"' : 'disabled') +
+        ' data-value="' +
+        (i + 1) +
+        ',' +
+        (j + 1) +
+        '">' +
+        n +
+        '</button>';
+    });
+  });
+  html(
+    'matrix',
+    '<div class="between">' +
+      head('b', '六类活动的混淆矩阵') +
+      option(
+        'matrixSide',
+        s.side,
+        ['base', 'target'],
+        (x) => (x === 'base' ? '参照' : '对比'),
+        '矩阵模型',
+      ) +
+      '</div>' +
+      tip(label(model) + '　·　行是实际活动，列是预测。橙色越深，误判越多。点击数字查看窗口。') +
+      '<div class="heat">' +
+      v +
+      '</div><div class="callout"><div class="between"><strong>静坐 → 站立　' +
+      m.cm[3][4] +
+      '</strong><strong>站立 → 静坐　' +
+      m.cm[4][3] +
+      '</strong></div>' +
+      tip(
+        '坐站互判占全部误判的 ' +
+          pc(m.ss, m.errors) +
+          '（' +
+          m.ss +
+          ' / ' +
+          m.errors +
+          '）。',
+      ) +
+      '</div>' +
+      deltaInterval(),
+  );
+  change('matrixSide', (k) => {
+    s.side = k;
+    renderMatrix();
+  });
+  actions('matrix', 'button', (v) => {
+    const [y, p] = v.split(',');
+    jump({ y, ['pred_' + s.side]: p });
+  });
+}
+function renderPersons() {
+  const a = s.base,
+    b = s.target;
+  const peopleRows = people.map(([id, data]) => {
+    const u = stats(data, a),
+      v = stats(data, b);
+    return {
+      track: s.track,
+      split: s.split,
+      subject: id,
+      n: data.length,
+      base: a,
+      target: b,
+      errors_base: u.errors,
+      errors_target: v.errors,
+      reduction: u.errors - v.errors,
+      f1_base: u.f1,
+      f1_target: v.f1,
+    };
+  });
+  if (s.sort === 'delta') peopleRows.sort((x, y) => y.reduction - x.reduction || keySort(x, y));
+  const max = Math.max(1, ...peopleRows.flatMap((t) => [t.errors_base, t.errors_target]));
+  const pos = count(peopleRows, (x) => x.reduction > 0),
+    neg = count(peopleRows, (x) => x.reduction < 0);
+  const block = (arr) =>
+    '<div class="ptable"><div class="prow head"><span>编号</span><span>0–' +
+    max +
+    '</span><span>参照 → 对比</span><span>减少量</span></div>' +
+    arr
+      .map((r) => {
+        const x = r.errors_base,
+          y = r.errors_target,
+          d = r.reduction;
+        const axis =
+          '<span class="paxis"><i class="' +
+          (d === 0 ? 'even' : d < 0 ? 'neg' : '') +
+          '" style="left:' +
+          (100 * Math.min(x, y)) / max +
+          '%;width:' +
+          (100 * Math.abs(d)) / max +
+          '%;--pre:' +
+          (d > 0 ? 'calc(100% - 6px)' : '-6px') +
+          ';--post:' +
+          (d > 0 ? 'calc(100% - 6px)' : '-6px') +
+          '"></i></span>';
+        return (
+          '<button class="prow" data-value="' +
+          r.subject +
+          '" title="S' +
+          r.subject +
+          ' · ' +
+          r.n +
+          ' 窗 · F1 ' +
+          pc(r.f1_base) +
+          ' → ' +
+          pc(r.f1_target) +
+          '"><span>S' +
+          r.subject +
+          '</span>' +
+          axis +
+          '<span>' +
+          x +
+          ' → ' +
+          y +
+          '</span><em class="' +
+          (d > 0 ? 'good' : d < 0 ? 'bad' : 'dim') +
+          '">' +
+          signed(d) +
+          '</em></button>'
+        );
+      })
+      .join('') +
+    '</div>';
+  const mid = Math.ceil(peopleRows.length / 2);
+  html(
+    'persons',
+    '<div class="between">' +
+      head('c', '各受试者的误判数') +
+      '<div class="row">' +
+      option(
+        'sort',
+        s.sort,
+        ['id', 'delta'],
+        (k) => (k === 'id' ? '按编号' : '按误判减少量'),
+        '受试者排序',
+      ) +
+      down('expPeople', '导出逐人结果') +
+      '</div></div>' +
+      tip(
+        '与参照模型相比，' + pos + ' 人的误判数减少，' +
+        (peopleRows.length - pos - neg) + ' 人持平，' + neg + ' 人增加。' +
+        '横轴表示误判数，每人的窗口总数不同。点击一行可查看该受试者的误判。'
+      ) +
+      '<div class="legend" style="margin-top:10px">' +
+      key(C.ink, '参照模型') +
+      key(C.blue, '对比模型，误判减少', 'circle') +
+      key(C.red, '对比模型，误判增加', 'circle') +
+      key(C.ink, '误判数相同', 'hollow') + '</div>' +
+      '<div class="scatter">' +
+      block(peopleRows.slice(0, mid)) +
+      block(peopleRows.slice(mid)) +
+      '</div>',
+  );
+  change('sort', (v) => {
+    s.sort = v;
+    renderPersons();
+  });
+  actions('persons', 'button[data-value]', (v) => jump({ subject: v, affected: 'yes' }));
+  $('expPeople').onclick = () => download('people', Object.keys(peopleRows[0]), peopleRows);
+}
+const cohorts = {
+  all5: '五个模型均误判',
+  ss: 'SVM 坐站互判',
+  svm: 'SVM 判错',
+  other: 'SVM 判对',
+  all: '全部窗口',
+};
+const cohortFilters = {
+  all5: (r) => r.wrong_models === 5,
+  ss: (r) => r.SVM !== r.y && [4, 5].includes(r.SVM) && [4, 5].includes(r.y),
+  svm: (r) => r.SVM !== r.y,
+  other: (r) => r.SVM === r.y,
+  all: () => true,
+};
+const lineOut = { pass: '重接后正确', fail: '重接后误判', skip: '无法重接' };
+function lineageSum(k) {
+  const grp = rows.filter(cohortFilters[k]);
+  const n = grp.length,
+    eligible = count(grp, (r) => r.eligible),
+    soft = count(grp, (r) => r.Soft === r.y),
+    ok = count(grp, (r) => r.eligible && r.bridge_Flex_Far === r.y);
+  return { name: k, n, soft, eligible, ok, skip: n - eligible, fail: eligible - ok };
+}
+
+// Follow the same original start when it has a verified 150-sample counterpart.
+function renderLine() {
+  const summaries = Object.keys(cohorts).map(lineageSum);
+  const a = summaries.find((x) => x.name === s.cohort),
+    historical = s.split === 'review';
+  const hero =
+    '<section class="hero"><div><div class="eyebrow">' +
+    PART[s.split] +
+    '　/　' +
+    cohorts[s.cohort] +
+    '</div>' +
+    '<h1><b>' +
+    fmt(a.eligible) +
+    '</b> 个可重接，<span><b>' +
+    fmt(a.ok) +
+    '</b> 个判对</span></h1>' +
+    '<p>原始窗口共 ' +
+    fmt(a.n) +
+    ' 个，软投票' +
+    (a.soft ? '判对 ' + fmt(a.soft) + ' 个。' : '全部判错。') +
+    '<br>有 ' + fmt(a.skip) + ' 个窗口无法重接，不计入三秒窗准确率。</p></div><div class="bars">' +
+    meter(
+      '原表 · 软投票',
+      [
+        [a.soft, C.blue],
+        [a.n - a.soft, C.red],
+      ],
+      fmt(a.soft) + ' / ' + fmt(a.n) + ' 判对',
+      a.n,
+      ' 窗',
+    ) +
+    meter(
+      '重接三秒窗 · Flex_Far',
+      [
+        [a.ok, C.blue],
+        [a.fail, C.red],
+        [a.skip, C.slate],
+      ],
+      fmt(a.ok) + ' / ' + fmt(a.eligible) + ' 判对',
+      a.n,
+      ' 窗',
+    ) +
+    '<div class="legend">' +
+    key(C.blue, '判对') +
+    key(C.red, '判错', 'stripe') +
+    key(C.slate, '无法重接 ' + fmt(a.skip)) +
+    '</div></div></section>';
+  const fields = [
+    'track_origin',
+    'track_joined',
+    'split',
+    'cohort',
+    'row',
+    'subject',
+    'fold',
+    'y',
+    'SVM',
+    'Soft',
+    'wrong_models',
+    'eligible',
+    'bridge_LGB',
+    'bridge_Quartet',
+    'bridge_Flex_Far',
+    'outcome',
+  ];
+  const data = rows
+    .filter(cohortFilters[s.cohort])
+    .map((r) => ({
+      ...r,
+      track_origin: 'uci',
+      track_joined: 'bridge',
+      split: s.split,
+      cohort: s.cohort,
+      outcome: !r.eligible ? 'skip' : r.bridge_Flex_Far === r.y ? 'pass' : 'fail',
+    }));
+  const cohortTabs =
+    '<div class="chips" id="cohorts">' +
+    summaries
+      .map(
+        (h) =>
+          '<button data-value="' +
+          h.name +
+          '" aria-pressed="' +
+          (h.name === s.cohort) +
+          '">' +
+          cohorts[h.name] +
+          '　' +
+          fmt(h.n) +
+          '</button>',
+      )
+      .join('') +
+    '</div>';
+  html(
+    'work',
+    cohortTabs +
+      hero +
+      '<section class="pane">' +
+      head('a', '各组窗口的重接与识别结果') +
+      tip(
+        (historical
+          ? '五个模型的预测取自第二位成员保存的原测试集结果。'
+          : '五个模型的预测取自第三阶段按人五折交叉验证。') +
+          '软投票采用第三阶段重新训练的结果。同一个窗口可以属于多个分组，各组数量不能相加。',
+      ) +
+      table(
+        ['原表分组', '窗口数', '软投票正确数', '可重接', '无法重接', '重接后正确', '重接后误判'],
+        summaries.map((h) => [
+          h.name === s.cohort ? tagged(cohorts[h.name], 'good') : cohorts[h.name],
+          ...[h.n, h.soft, h.eligible, h.skip, h.ok, h.fail].map(fmt),
+        ]),
+      ) +
+      '<div class="notein">只有相邻两行的受试者和活动标签一致、重叠的 64 个采样点在六个通道上完全相同，且下一行的起始片段唯一时，才接上后续的 22 个采样点。无法重接的窗口单独列出。两次预测所用的窗长、特征、训练样本和模型均有变化，不能据此推断单项改动的效果。</div></section>' +
+      '<section class="pane" id="tileGrid"></section><section id="ledger" tabindex="-1" class="pane"></section>',
+  );
+  actions('cohorts', 'button', (k) => {
+    s.cohort = k;
+    renderLine();
+  });
+  if (s.cohort === 'all5') {
+    html(
+      'tileGrid',
+      head('b', '五个模型共同误判的窗口') +
+        tip(
+          '箭头从实际活动指向重接后 Flex_Far 的预测。点击任一窗口可查看各模型的判断。默认选中重接后仍然误判的第一个窗口。',
+        ) +
+        '<div class="case" id="oneCase" aria-live="polite"></div><div id="tiles" class="lineage">' +
+        data
+          .map(
+            (x) =>
+              '<button class="tile ' +
+              (x.outcome === 'pass' ? 'ok' : x.outcome === 'fail' ? 'fail' : '') +
+              '" data-value="' +
+              x.row +
+              '"><span class="num">#' +
+              x.row +
+              ' · S' +
+              x.subject +
+              '</span><strong>' +
+              LABEL[x.y] +
+              ' → ' +
+              (LABEL[x.bridge_Flex_Far] || '—') +
+              '</strong><small>' +
+              lineOut[x.outcome] +
+              '</small></button>',
+          )
+          .join('') +
+        '</div>',
+    );
+    function showCase(id) {
+      const x = data.find((t) => t.row === Number(id)),
+        src = D['uci.' + s.split],
+        record = src.rows.find((t) => t[0] === x.row);
+      $('tiles')
+        .querySelectorAll('button')
+        .forEach((t) => t.setAttribute('aria-pressed', t.dataset.value === String(id)));
+      const archive = historical ? 'archive_' : '';
+      const votes = ['SVM', 'LR', 'LGB', 'RF', 'KNN']
+        .map((k) => title(k) + ' ' + LABEL[record[src.fields.indexOf(archive + k)]])
+        .join('　·　');
+      const follow = x.eligible
+        ? '原表第 ' +
+          x.row +
+          ' 与 ' +
+          (x.row + 1) +
+          ' 行重接后，LightGBM ' +
+          (LABEL[x.bridge_LGB] || '—') +
+          '，Quartet ' +
+          LABEL[x.bridge_Quartet] +
+          '，Flex_Far ' +
+          LABEL[x.bridge_Flex_Far] +
+          '。'
+        : '无法确认信号连续，不计入重接结果。';
+      html(
+        'oneCase',
+        '<strong>原表 #' +
+          x.row +
+          '　 S' +
+          x.subject +
+          '　真值为' +
+          LABEL[x.y] +
+          '</strong><br>' +
+          votes +
+          '<br>原窗口的软投票结果为' +
+          LABEL[x.Soft] +
+          '。' +
+          follow,
+      );
+    }
+    actions('tiles', 'button', showCase);
+    if (data.length) showCase((data.find((t) => t.outcome === 'fail') || data[0]).row);
+  } else $('tileGrid').remove();
+  renderLedger({
+    data,
+    filters: [
+      ...commonFilters(data),
+      ['outcome', Object.keys(lineOut), '全部重接状态', (v) => lineOut[v]],
+    ],
+    headers: [
+      '原表行号',
+      '受试者',
+      '实际活动',
+      '误判模型数',
+      '原表 SVM',
+      '原表软投票',
+      '重接 Flex_Far',
+      '状态',
+    ],
+    cols: (x) => [
+      x.row,
+      'S' + x.subject,
+      LABEL[x.y],
+      x.wrong_models + ' / 5',
+      LABEL[x.SVM],
+      LABEL[x.Soft],
+      LABEL[x.bridge_Flex_Far] || '—',
+      category(lineOut[x.outcome], x.outcome === 'pass' ? 1 : x.outcome === 'fail' ? -1 : 0),
+    ],
+    tipText: '当前分组为“' + cohorts[s.cohort] + '”。',
+    exportKeys: fields,
+  });
+}
+const targets = ['90', '95', '98', '99', '100'];
+const methods = {
+  temp: '全局温度校准后的最高分',
+  raw: '原始最高分',
+  gap: '前两名分差',
+  branch: '分支校准后的最高分',
+};
+function gate(r, k) {
+  return k === '100' ? 1 : r[s.method + '_keep' + k];
+}
+const outcomes = {
+  accepted_ok: '接纳且正确',
+  accepted_err: '接纳但误判',
+  deferred_ok: '暂缓，原本正确',
+  deferred_err: '暂缓，原本误判',
+};
+
+// Each policy flag came from a training-only threshold; never choose thresholds here.
+function budgetStats(data, k) {
+  const n = data.length,
+    errors = count(data, (r) => r.y !== r.pred);
+  const v = data.filter((r) => gate(r, k));
+  const accepted = v.length,
+    missed = count(v, (r) => r.y !== r.pred);
+  return {
+    track: s.track,
+    split: s.split,
+    method: s.method,
+    goal: k,
+    n,
+    errors,
+    accepted,
+    missed,
+    deferred: n - accepted,
+    intercepted: errors - missed,
+    sacrificed: n - accepted - (errors - missed),
+    coverage: accepted / n,
+    accuracy: accepted ? 1 - missed / accepted : null,
+  };
+}
+function calBins(data, k) {
+  const bins = Array.from({ length: 15 }, (_, i) => ({ bin: i + 1, n: 0, conf: 0, correct: 0 }));
+  data.forEach((r) => {
+    const t = bins[Math.min(14, Math.floor(r[k] * 15))];
+    t.n++;
+    t.conf += r[k];
+    t.correct += Number(r.y === r.pred);
+  });
+  const points = bins
+    .filter((r) => r.n)
+    .map((t) => ({ ...t, x: t.conf / t.n, y: t.correct / t.n }));
+  return { points, ece: points.reduce((a, p) => a + p.n * Math.abs(p.x - p.y), 0) / data.length };
+}
+function ecePlot(data) {
+  const x = (u) => 42 + 188 * u,
+    y = (u) => 218 - 188 * u;
+  const grid = [0, .25, .5, .75, 1].map((v) =>
+    '<path d="M42 ' + y(v) + 'H230 M' + x(v) + ' 30V218" stroke="#e0e5e9" />' +
+    '<text x="35" y="' + (y(v) + 4) + '" text-anchor="end">' + pc(v, 1, 0) + '</text>' +
+    '<text x="' + x(v) + '" y="235" text-anchor="middle">' + pc(v, 1, 0) + '</text>',
+  ).join('');
+  const panel = (method, name) => {
+    const {points, ece} = calBins(data, method + '_conf');
+    const marks = points.map((t) => {
+      const title = fmt(t.n) + ' 个窗口，平均分 ' + pc(t.x) + '，准确率 ' + pc(t.y);
+      const shape = method === 'raw'
+        ? '<circle r="3.8" fill="white" stroke="' + C.ink + '" stroke-width="1.7"/>'
+        : '<rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="' + C.blue + '"/>';
+      return '<g transform="translate(' + x(t.x) + ' ' + y(t.y) + ')"><title>' +
+        title + '</title>' + shape + '</g>';
+    }).join('');
+    const lastBin = points.find((t) => t.bin === 15);
+    return '<figure><div class="between"><strong>' + name + '</strong><span>ECE ' +
+      pc(ece, 1, 3) + '</span></div>' +
+      '<svg viewBox="0 0 254 260" class="chartsvg" role="img" aria-label="' +
+      name + '的校准曲线"><g font-size="12.25" fill="#364556">' + grid +
+      '<path d="M42 30V218H230" fill="none" stroke="#3b4653"/>' +
+      '<path d="M42 218L230 30" stroke="#667583" stroke-dasharray="4 4"/>' +
+      '<text x="42" y="14">实际准确率</text>' +
+      '<text x="136" y="254" text-anchor="middle">平均最高分</text>' +
+      marks + '</g></svg><figcaption>最高分区间有 ' + fmt(lastBin ? lastBin.n : 0) +
+      ' 个窗口</figcaption></figure>';
+  };
+  return '<div class="cal-plots">' + panel('raw', '原始分数') + panel('temp', '全局温度校准') +
+    '</div>' +
+    tip('按最高分将窗口分入 15 个等宽区间。每个点代表一个非空区间，落在虚线上的点表示平均分与实际准确率相等。期望校准误差（ECE）为两者绝对差的加权平均，权重取各区间的窗口占比。');
+}
+
+// The reliability plot stays fixed while the acceptance policy can vary.
+function renderCal() {
+  const list = targets.map((k) => budgetStats(rows, k)),
+    active = list.find((t) => t.goal === s.budget);
+  const a = active;
+  const hero =
+    '<section class="hero"><div><div class="eyebrow">' +
+    ROUTE[s.track] +
+    '　 /　' +
+    PART[s.split] +
+    '　/　Flex_Far</div>' +
+    '<h1>实际覆盖率 <span><b>' +
+    pc(a.coverage) +
+    '</b></span></h1><p>接纳窗口准确率 <b>' +
+    (a.accepted ? pc(a.accuracy) : '—') +
+    '</b>，全部窗口准确率 ' +
+    pc(a.n - a.errors, a.n) +
+    '。<br>暂缓报告的 ' +
+    fmt(a.deferred) +
+    ' 个窗口中，有 ' +
+    fmt(a.sacrificed) +
+    ' 个原本正确。</p></div>' +
+    '<div class="bars">' +
+    meter(
+      '全部窗口',
+      [
+        [a.accepted, C.blue],
+        [a.deferred, C.slate],
+      ],
+      fmt(a.accepted) + ' / ' + fmt(a.n) + ' 接纳',
+      a.n,
+      ' 窗',
+    ) +
+    meter(
+      '原来判错的窗口',
+      [
+        [a.missed, C.red],
+        [a.intercepted, C.slate],
+      ],
+      a.missed + ' / ' + a.errors + ' 仍误判',
+      a.errors,
+      ' 窗',
+    ) +
+    '<div class="legend">' +
+    key(C.blue, '接纳') +
+    key(C.red, '接纳的误判', 'stripe') +
+    key(C.slate, '暂缓') +
+    '</div></div></section>';
+  const hdr =
+    '<section class="between"><div class="spec"><label>接纳依据' +
+    option('method', s.method, Object.keys(methods), (k) => methods[k], '接纳依据') +
+    '</label><strong>目标覆盖率</strong>' +
+    tabs('budget', s.budget, targets, Object.fromEntries(targets.map((k) => [k, k + '%']))) +
+    '</div>' +
+    down('expCal', '导出策略表') +
+    '</section>';
+  const rationale =
+    s.split === 'cv'
+      ? '校准参数与阈值只用训练组内的交叉验证分数估计。'
+      : '校准参数和阈值来自开发集 21 人的交叉验证结果。';
+  const high = (key) => count(rows, (r) => r.y !== r.pred && r[key] >= 0.99);
+  const highInfo =
+    '<div class="between notein"><span>最高分 ≥ 99% 的误判数<br><strong>原始 ' +
+    high('raw_conf') +
+    '　全局温度 ' +
+    high('temp_conf') +
+    '　分支校准 ' +
+    high('branch_conf') +
+    '</strong></span>' +
+    btn('highErr', '查看全局温度校准后 ≥ 99% 的误判', 'compact') +
+    '</div>';
+  const tableRows = list.map((t) => [
+    t.goal === s.budget ? tagged(t.goal + '%', 'good') : t.goal + '%',
+    pc(t.coverage),
+    t.accepted ? pc(t.accuracy) : '—',
+    t.missed,
+    t.sacrificed,
+    t.intercepted,
+  ]);
+  const bySubject = groupPeople(rows)
+    .map(([subject, g]) => ({ subject, ...budgetStats(g, s.budget) }))
+    .sort((x, y) => x.coverage - y.coverage || keySort(x, y));
+  const perSubject = bySubject
+    .map(
+      (t) =>
+        '<button class="calRow" data-value="' +
+        t.subject +
+        '" title="S' +
+        t.subject +
+        ' · 接纳 ' +
+        t.accepted +
+        ' 窗，暂缓 ' +
+        t.deferred +
+        ' 窗"><span>S' +
+        t.subject +
+        '</span><span class="policy" style="--goal:' +
+        s.budget +
+        '%"><i style="width:' +
+        100 * t.coverage +
+        '%"></i></span><span>' +
+        pc(t.coverage) +
+        '</span><span>' +
+        t.missed +
+        ' / ' +
+        t.accepted +
+        '</span></button>',
+    )
+    .join('');
+  html(
+    'work',
+    hdr +
+      hero +
+      '<div class="duo equal"><article class="pane">' +
+      head('a', '置信度与实际准确率') +
+      tip('两图比较同一批窗口在全局温度校准前后的分数。校准不改变预测类别。') +
+      ecePlot(rows) +
+      '</article>' +
+      '<article class="pane">' +
+      head('b', '不同覆盖率下的误判与暂缓') +
+      tip(rationale + '表中按' + methods[s.method] + '接纳窗口。') +
+      table(['目标', '覆盖率', '准确率', '接纳后<br>误判数', '暂缓数<br>原本正确', '暂缓数<br>原本错误'], tableRows) +
+      '<div class="notein">得分达到或超过阈值时报告结果，否则暂缓。受试者不同或多个窗口同分，都可能使实际覆盖率偏离目标。目标为 100% 时报告全部结果。</div>' +
+      tip('准确率只按接纳的窗口计算。最后两列分别列出暂缓报告的正确和错误预测数。') +
+      highInfo +
+      '</article></div>' +
+      '<section class="pane"><div class="between">' +
+      head('c', '各受试者的实际覆盖率') +
+      down('expCalPeople', '导出逐人结果') +
+      '</div>' +
+      tip(
+        '受试者按实际覆盖率从低到高排列。橙线标示目标覆盖率，右侧依次列出实际覆盖率、误判数 / 接纳窗口数。点击一行可查看该受试者的全部窗口。',
+      ) +
+      '<div class="calPeople" id="calPeople">' +
+      perSubject +
+      '</div></section>' +
+      '<section id="ledger" tabindex="-1" class="pane"></section>',
+  );
+  change('method', (v) => {
+    s.method = v;
+    renderCal();
+  });
+  $('highErr').onclick = () => jump({ temp_high: 'yes', wrong: 'yes' });
+  actions('budget', 'button', (v) => {
+    s.budget = v;
+    renderCal();
+  });
+  actions('calPeople', 'button', (v) => jump({ subject: v }));
+  $('expCal').onclick = () => download('strategy', Object.keys(list[0]), list);
+  $('expCalPeople').onclick = () =>
+    download('people_' + s.budget, Object.keys(bySubject[0]), bySubject);
+  const data = rows.map((r) => {
+    const keep = gate(r, s.budget),
+      ok = r.pred === r.y;
+    return {
+      ...r,
+      track: s.track,
+      split: s.split,
+      method: s.method,
+      goal: s.budget,
+      keep,
+      temp_high: r.temp_conf >= 0.99 ? 'yes' : 'no',
+      wrong: ok ? 'no' : 'yes',
+      outcome: (keep ? 'accepted' : 'deferred') + (ok ? '_ok' : '_err'),
+    };
+  });
+  renderLedger({
+    data,
+    filters: [
+      ...commonFilters(data),
+      ['outcome', Object.keys(outcomes), '全部决策', (v) => outcomes[v]],
+      ['keep', ['0', '1'], '全部窗口', (v) => (v === '1' ? '仅接纳' : '仅暂缓')],
+      [
+        'temp_high',
+        ['yes', 'no'],
+        '全局温度校准后',
+        (v) => (v === 'yes' ? '校准概率 ≥ 99%' : '校准概率 < 99%'),
+      ],
+      ['wrong', ['yes', 'no'], '全部预测结果', (v) => (v === 'yes' ? '仅误判' : '仅正确')],
+    ],
+    headers: [
+      '行号',
+      '受试者',
+      '实际活动',
+      '预测',
+      '原始最高分',
+      '全局温度校准后的最高分',
+      '分支校准后的最高分',
+      '前两名分差',
+      '决策',
+    ],
+    cols: (x) => [
+      x.row,
+      'S' + x.subject,
+      LABEL[x.y],
+      LABEL[x.pred],
+      pc(x.raw_conf, 1, 3),
+      pc(x.temp_conf, 1, 3),
+      pc(x.branch_conf, 1, 3),
+      x.gap.toFixed(5),
+      category(outcomes[x.outcome], x.y === x.pred ? 1 : -1),
+    ],
+    tipText: '默认列出模型接纳但判错的窗口。实际决策使用训练时确定的阈值和未舍入的分数。',
+    defaultValue: { outcome: 'accepted_err' },
+    exportKeys: ['track', 'split', ...current.fields, 'method', 'goal', 'keep', 'outcome'],
+  });
+}
+begin();
+</script>
+</body>
+</html>

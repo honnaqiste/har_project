@@ -1,0 +1,17 @@
+split,cohort,n,eligible,excluded,soft_full_correct,soft_paired_correct,lgb_correct,quartet_correct,flex_correct,flex_wrong,people,eligible_people
+cv,overall,7352,6752,600,6940,6373,6339,6657,6672,80,21,21
+cv,svm_wrong,539,496,43,187,174,259,444,453,43,21,21
+cv,svm_correct,6813,6256,557,6753,6199,6080,6213,6219,37,21,21
+cv,sitstand,270,251,19,84,80,120,210,216,35,21,21
+cv,sit_stand,133,122,11,41,39,59,103,105,17,16,16
+cv,stand_sit,137,129,8,43,41,61,107,111,18,19,19
+cv,dynamic_inner,249,225,24,90,81,120,214,217,8,18,18
+cv,all5_wrong,114,102,12,0,0,10,77,80,22,14,14
+review,overall,2947,2690,257,2850,2601,2556,2667,2668,22,9,9
+review,svm_wrong,119,109,10,47,42,66,95,95,14,9,9
+review,svm_correct,2828,2581,247,2803,2559,2490,2572,2573,8,9,9
+review,sitstand,77,69,8,40,36,41,56,57,12,8,8
+review,sit_stand,54,49,5,22,21,30,38,40,9,7,7
+review,stand_sit,23,20,3,18,15,11,18,17,3,7,7
+review,dynamic_inner,40,38,2,7,6,25,37,36,2,8,8
+review,all5_wrong,26,25,1,0,0,9,22,23,2,8,8

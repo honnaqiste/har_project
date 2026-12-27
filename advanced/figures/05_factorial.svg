@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四种特征在两种固定核下的五折错误数" viewBox="0 0 1000 374" width="1000" height="374" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>四种特征在两种固定核下的五折错误数</title>
+<rect x="0" y="0" width="1000" height="374" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="5" y="23" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">a</text>
+<text x="34" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">连续三秒窗</text>
+<text x="12" y="58" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">错误数</text>
+<line x1="61" y1="300" x2="67" y2="300" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="300" x2="487" y2="300" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="305.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0</text>
+<line x1="61" y1="254" x2="67" y2="254" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="254" x2="487" y2="254" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="259.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">100</text>
+<line x1="61" y1="208" x2="67" y2="208" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="208" x2="487" y2="208" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="213.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">200</text>
+<line x1="61" y1="162" x2="67" y2="162" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="162" x2="487" y2="162" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="167.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">300</text>
+<line x1="61" y1="116" x2="67" y2="116" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="116" x2="487" y2="116" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="121.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">400</text>
+<line x1="61" y1="70" x2="67" y2="70" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="70" x2="487" y2="70" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="56" y="75.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">500</text>
+<line x1="67" y1="300" x2="67" y2="70" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="67" y1="300" x2="487" y2="300" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<polyline fill="none" stroke="#14649B" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round" points="112.000,127.960 221.000,208.920 330.000,221.800 439.000,222.720"/>
+<circle cx="112" cy="127.96" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="112" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">基础</text>
+<circle cx="221" cy="208.92" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="221" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">S561</text>
+<circle cx="330" cy="221.8" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="330" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">Q561</text>
+<circle cx="439" cy="222.72" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="439" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">Flex561</text>
+<line x1="246" y1="17" x2="276" y2="17" stroke="#14649B" stroke-width="2.3" stroke-dasharray="none"/>
+<circle cx="261" cy="17" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="286" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">线性核</text>
+<polyline fill="none" stroke="#B24A21" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" points="112.000,110.480 221.000,197.880 330.000,187.300 439.000,191.900"/>
+<polygon points="105.4,110.48 112,103.88 118.6,110.48 112,117.08" fill="#B24A21"/>
+<polygon points="214.4,197.88 221,191.28 227.6,197.88 221,204.48" fill="#B24A21"/>
+<polygon points="323.4,187.3 330,180.7 336.6,187.3 330,193.9" fill="#B24A21"/>
+<polygon points="432.4,191.9 439,185.3 445.6,191.9 439,198.5" fill="#B24A21"/>
+<line x1="375" y1="17" x2="405" y2="17" stroke="#B24A21" stroke-width="2.3" stroke-dasharray="7 4"/>
+<polygon points="383.4,17 390,10.4 396.6,17 390,23.6" fill="#B24A21"/>
+<text x="415" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">RBF 核</text>
+<text x="505" y="23" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">b</text>
+<text x="534" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">重接三秒窗</text>
+<text x="512" y="58" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">错误数</text>
+<line x1="561" y1="300" x2="567" y2="300" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="300" x2="987" y2="300" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="305.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0</text>
+<line x1="561" y1="254" x2="567" y2="254" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="254" x2="987" y2="254" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="259.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">100</text>
+<line x1="561" y1="208" x2="567" y2="208" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="208" x2="987" y2="208" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="213.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">200</text>
+<line x1="561" y1="162" x2="567" y2="162" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="162" x2="987" y2="162" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="167.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">300</text>
+<line x1="561" y1="116" x2="567" y2="116" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="116" x2="987" y2="116" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="121.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">400</text>
+<line x1="561" y1="70" x2="567" y2="70" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="70" x2="987" y2="70" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="556" y="75.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">500</text>
+<line x1="567" y1="300" x2="567" y2="70" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="567" y1="300" x2="987" y2="300" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<polyline fill="none" stroke="#14649B" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round" points="612.000,97.600 721.000,190.980 830.000,181.780 939.000,178.560"/>
+<circle cx="612" cy="97.6" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="612" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">基础</text>
+<circle cx="721" cy="190.98" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="721" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">S561</text>
+<circle cx="830" cy="181.78" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="830" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">Q561</text>
+<circle cx="939" cy="178.56" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="939" y="330" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">Flex561</text>
+<line x1="746" y1="17" x2="776" y2="17" stroke="#14649B" stroke-width="2.3" stroke-dasharray="none"/>
+<circle cx="761" cy="17" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="786" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">线性核</text>
+<polyline fill="none" stroke="#B24A21" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" points="612.000,76.440 721.000,176.260 830.000,163.380 939.000,175.340"/>
+<polygon points="605.4,76.44 612,69.84 618.6,76.44 612,83.04" fill="#B24A21"/>
+<polygon points="714.4,176.26 721,169.66 727.6,176.26 721,182.86" fill="#B24A21"/>
+<polygon points="823.4,163.38 830,156.78 836.6,163.38 830,169.98" fill="#B24A21"/>
+<polygon points="932.4,175.34 939,168.74 945.6,175.34 939,181.94" fill="#B24A21"/>
+<line x1="875" y1="17" x2="905" y2="17" stroke="#B24A21" stroke-width="2.3" stroke-dasharray="7 4"/>
+<polygon points="883.4,17 890,10.4 896.6,17 890,23.6" fill="#B24A21"/>
+<text x="915" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">RBF 核</text>
+<text x="508" y="366" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">输入特征（均为 561 维）</text>
+</svg>

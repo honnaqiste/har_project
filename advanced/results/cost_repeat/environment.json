@@ -1,0 +1,48 @@
+{
+  "cpu": "Apple M5",
+  "os": "macOS-26.3-arm64-arm-64bit",
+  "python": "3.12.11",
+  "arch": "arm64",
+  "logical_cpus": 10,
+  "ram_bytes": 25769803776,
+  "seed": 231741,
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "psutil": "7.2.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "neoversen1"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "version": null
+    }
+  ],
+  "serialization": "zlib 6, pickle protocol 5, inference state only",
+  "clock": "perf_counter_ns, process_time_ns",
+  "smoke": false,
+  "window_sha256": "9d4cb1d2c6d2f54ff7ba09dbbdcd37cb9f5b132166938bd540e0d94cca0f9aac",
+  "weights_sha256": {
+    "gait": "bdd726dd3069c598bf5d96a8b211644e53098ae11d2b379d734f875f8ef65046",
+    "static": "99221190f3fcbc2686d77153a8038d774cff53d8ae23f4915effc30de0cb31fc"
+  },
+  "start_utc": "2026-12-27T14:10:59.121521+00:00",
+  "logical_cpu_busy_pct": 16.8,
+  "end_utc": "2026-12-27T14:11:08.965166+00:00",
+  "model_npz_bytes": 106012783
+}

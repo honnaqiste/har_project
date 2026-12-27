@@ -1,0 +1,25 @@
+test_complementary_offsets (test_evidence.TestEvidence.test_complementary_offsets) ... ok
+test_join_rejects_wrong_identity_or_prediction (test_evidence.TestEvidence.test_join_rejects_wrong_identity_or_prediction) ... ok
+test_label_direction_and_dynamic_denominator (test_evidence.TestEvidence.test_label_direction_and_dynamic_denominator) ... ok
+test_no_rounding_for_99 (test_evidence.TestEvidence.test_no_rounding_for_99) ... ok
+test_nonoverlap_check (test_evidence.TestEvidence.test_nonoverlap_check) ... ok
+test_original_shared_errors_include_ineligible_cases (test_evidence.TestEvidence.test_original_shared_errors_include_ineligible_cases) ... ok
+test_partial_overlap_not_accepted (test_evidence.TestEvidence.test_partial_overlap_not_accepted) ... ok
+test_subject_and_window_weighting_are_distinct (test_evidence.TestEvidence.test_subject_and_window_weighting_are_distinct) ... ok
+test_contract (test_final.Validation.test_contract) ... ok
+test_no_test_label (test_final.Validation.test_no_test_label) ... ok
+test_pair_continuity (test_final.Validation.test_pair_continuity) ... ok
+test_probability (test_final.Validation.test_probability) ... ok
+test_size (test_final.Validation.test_size) ... ok
+test_ties (test_final.Validation.test_ties) ... ok
+test_error_partition_and_macro (test_stress.StressTests.test_error_partition_and_macro) ... ok
+test_joint_clock_and_matched_noise (test_stress.StressTests.test_joint_clock_and_matched_noise) ... ok
+test_missing_samples_are_never_used (test_stress.StressTests.test_missing_samples_are_never_used) ... ok
+test_plan_and_detector (test_stress.StressTests.test_plan_and_detector) ... ok
+test_production_equivalence (test_stress.StressTests.test_production_equivalence) ... ok
+test_same_rigid_map (test_stress.StressTests.test_same_rigid_map) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.412s
+
+OK

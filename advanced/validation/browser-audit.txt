@@ -1,0 +1,1 @@
+Verified offline 159.0.8154.113 {'model_rows': 154, 'paired_rows': 108, 'paired_intervals': 65, 'cohorts': 10, 'policies': 80, 'ece': 8, 'downloads': 9, 'widths': [320, 390, 768, 986, 1280]}

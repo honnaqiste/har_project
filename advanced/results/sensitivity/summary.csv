@@ -1,0 +1,8 @@
+track,split,model,windows,errors,segments,affected,all_wrong,equal_segment_acc,wrong_runs,longest
+raw3,cv,LGB,6191,288,598,67,5,0.9610638286,101,21
+raw3,cv,Quartet,6191,58,598,31,0,0.9918389460,43,4
+raw3,cv,Flex_Far,6191,53,598,32,0,0.9925992495,40,4
+raw3,cv,Nested7,6191,56,598,35,0,0.9922585979,44,4
+raw3,loso,Quartet,6191,62,598,33,0,0.9913201589,46,4
+raw3,loso,Flex_Far,6191,56,598,34,0,0.9921429388,42,4
+raw3,loso,Nested7,6191,62,598,39,0,0.9912834304,47,4

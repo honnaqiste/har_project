@@ -1,0 +1,13 @@
+> check_fit integrated --upstream repo
+Repository: all feature values, people, targets, folds and five-way error counts OK
+Official SVM train: 7352 matches, 539 errors
+Official SVM test: 2947 matches, 119 errors
+32 fit score archives and calibration parameters OK
+Perturbation score archive and cost model predictions OK. Timings and RSS vary.
+calibration 11 tables OK
+matched 7 tables OK
+mechanism 4 tables OK
+factorial 3 tables OK
+stress 5 tables OK
+transfer 2 tables OK
+noise 4 tables OK

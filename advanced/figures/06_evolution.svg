@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="各阶段模型在相同的 6,191 个窗口上发生的错误" viewBox="0 0 1000 411" width="1000" height="411" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>各阶段模型在相同的 6,191 个窗口上发生的错误</title>
+<rect x="0" y="0" width="1000" height="411" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<line x1="145" y1="344" x2="674" y2="344" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="145" y1="49" x2="145" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="145" y1="344" x2="145" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="145" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="233.167" y1="49" x2="233.167" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="233.167" y1="344" x2="233.167" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="233.167" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">50</text>
+<line x1="321.333" y1="49" x2="321.333" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="321.333" y1="344" x2="321.333" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="321.333" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">100</text>
+<line x1="409.5" y1="49" x2="409.5" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="409.5" y1="344" x2="409.5" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="409.5" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">150</text>
+<line x1="497.667" y1="49" x2="497.667" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="497.667" y1="344" x2="497.667" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="497.667" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">200</text>
+<line x1="585.833" y1="49" x2="585.833" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="585.833" y1="344" x2="585.833" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="585.833" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">250</text>
+<line x1="674" y1="49" x2="674" y2="343" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="674" y1="344" x2="674" y2="350" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="674" y="371" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">300</text>
+<text x="409" y="402" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">误判窗口数</text>
+<rect x="146" y="11" width="19" height="16" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="175" y="26" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">静坐与站立互判</text>
+<rect x="361" y="11" width="19" height="16" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="390" y="26" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">其他误判</text>
+<text x="766" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">坐站</text>
+<text x="860" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">总计</text>
+<text x="991" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">准确率</text>
+<line x1="5" y1="41" x2="995" y2="41" stroke="#919ba4" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="6" y="72" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">LightGBM</text>
+<rect x="145" y="56" width="352.667" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="497.667" y="56" width="155.173" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="72" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">200</text>
+<text x="860" y="72" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">288</text>
+<text x="991" y="72" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">95.35%</text>
+<text x="6" y="114" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">加权融合</text>
+<rect x="145" y="98" width="345.613" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="490.613" y="98" width="160.463" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="114" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">196</text>
+<text x="860" y="114" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">287</text>
+<text x="991" y="114" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">95.36%</text>
+<text x="6" y="156" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">FlatAlign</text>
+<rect x="145" y="140" width="199.257" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="344.257" y="140" width="169.28" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="156" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">113</text>
+<text x="860" y="156" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">209</text>
+<text x="991" y="156" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">96.62%</text>
+<text x="6" y="198" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">分层模型</text>
+<rect x="145" y="182" width="204.547" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="349.547" y="182" width="77.5867" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="198" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">116</text>
+<text x="860" y="198" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">160</text>
+<text x="991" y="198" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">97.42%</text>
+<text x="6" y="240" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">Spectrum</text>
+<rect x="145" y="224" width="134.013" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="279.013" y="224" width="8.81667" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="240" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">76</text>
+<text x="860" y="240" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">81</text>
+<text x="991" y="240" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">98.69%</text>
+<text x="6" y="282" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">Quartet</text>
+<rect x="145" y="266" width="93.4567" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="238.457" y="266" width="8.81667" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="282" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">53</text>
+<text x="860" y="282" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">58</text>
+<text x="991" y="282" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">99.06%</text>
+<text x="6" y="324" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">Flex_Far</text>
+<rect x="145" y="308" width="84.64" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="229.64" y="308" width="8.81667" height="20" fill="#99a6b0" stroke="none" stroke-width="1.2"/>
+<text x="766" y="324" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">48</text>
+<text x="860" y="324" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">53</text>
+<text x="991" y="324" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">99.14%</text>
+</svg>

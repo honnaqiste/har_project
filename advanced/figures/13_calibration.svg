@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="连续三秒窗的概率校准及高置信度误判" viewBox="0 0 1000 336" width="1000" height="336" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>连续三秒窗的概率校准及高置信度误判</title>
+<rect x="0" y="0" width="1000" height="336" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="3" y="23" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">a</text>
+<text x="32" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">逐人 NLL</text>
+<line x1="55" y1="250" x2="61" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="61" y1="250" x2="322" y2="250" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="255.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0</text>
+<line x1="55" y1="185" x2="61" y2="185" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="61" y1="185" x2="322" y2="185" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="190.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0.02</text>
+<line x1="55" y1="120" x2="61" y2="120" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="61" y1="120" x2="322" y2="120" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="125.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0.04</text>
+<line x1="55" y1="55" x2="61" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="61" y1="55" x2="322" y2="55" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="60.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0.06</text>
+<line x1="61" y1="250" x2="61" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="61" y1="250" x2="322" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="85" y="104.536" width="46" height="145.464" fill="#98a3ad" stroke="none" stroke-width="1.2"/>
+<text x="108" y="94.5362" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0.0448</text>
+<text x="108" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">原始</text>
+<rect x="169" y="113.803" width="46" height="136.197" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="192" y="103.803" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0.0419</text>
+<text x="192" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">全局</text>
+<rect x="253" y="152.396" width="46" height="97.6037" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="276" y="142.396" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0.0300</text>
+<text x="276" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">分支</text>
+<text x="336" y="23" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">b</text>
+<text x="365" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">ECE（%）</text>
+<line x1="388" y1="250" x2="394" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="394" y1="250" x2="655" y2="250" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="383" y="255.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0</text>
+<line x1="388" y1="185" x2="394" y2="185" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="394" y1="185" x2="655" y2="185" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="383" y="190.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0.6</text>
+<line x1="388" y1="120" x2="394" y2="120" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="394" y1="120" x2="655" y2="120" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="383" y="125.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">1.2</text>
+<line x1="388" y1="55" x2="394" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="394" y1="55" x2="655" y2="55" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="383" y="60.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">1.8</text>
+<line x1="394" y1="250" x2="394" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="394" y1="250" x2="655" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="418" y="94.8548" width="46" height="155.145" fill="#98a3ad" stroke="none" stroke-width="1.2"/>
+<text x="441" y="84.8548" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">1.43</text>
+<text x="441" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">原始</text>
+<rect x="502" y="220.208" width="46" height="29.7924" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="525" y="210.208" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0.28</text>
+<text x="525" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">全局</text>
+<rect x="586" y="213.522" width="46" height="36.4782" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="609" y="203.522" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0.34</text>
+<text x="609" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">分支</text>
+<text x="669" y="23" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">c</text>
+<text x="698" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">高置信度误判数</text>
+<line x1="721" y1="250" x2="727" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="727" y1="250" x2="988" y2="250" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="716" y="255.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">0</text>
+<line x1="721" y1="185" x2="727" y2="185" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="727" y1="185" x2="988" y2="185" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="716" y="190.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">4</text>
+<line x1="721" y1="120" x2="727" y2="120" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="727" y1="120" x2="988" y2="120" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="716" y="125.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">8</text>
+<line x1="721" y1="55" x2="727" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="727" y1="55" x2="988" y2="55" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="716" y="60.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="end">12</text>
+<line x1="727" y1="250" x2="727" y2="55" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="727" y1="250" x2="988" y2="250" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="751" y="168.75" width="46" height="81.25" fill="#98a3ad" stroke="none" stroke-width="1.2"/>
+<text x="774" y="158.75" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">5</text>
+<text x="774" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">原始</text>
+<rect x="835" y="87.5" width="46" height="162.5" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="858" y="77.5" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">10</text>
+<text x="858" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">全局</text>
+<rect x="919" y="168.75" width="46" height="81.25" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="942" y="158.75" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">5</text>
+<text x="942" y="277" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">分支</text>
+<text x="502" y="323" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">高置信度误判指最高置信度达到 99% 且预测类别错误的窗口。</text>
+</svg>

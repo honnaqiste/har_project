@@ -1,0 +1,150 @@
+> prepare
+uci train (7352, 561) 21
+uci test (2947, 561) 9
+raw3 train (6191, 561) 21
+raw3 test (2502, 561) 9
+train {'same': 7072, 'discontinuous': 320, 'ambiguous': 0, 'kept': 6752}
+bridge train (6752, 561) 21
+test {'same': 2827, 'discontinuous': 137, 'ambiguous': 0, 'kept': 2690}
+bridge test (2690, 561) 9
+> augment
+> represent
+raw3 train vectors 6191
+raw3 test vectors 2502
+bridge train vectors 6752
+bridge test vectors 2690
+> train 2
+raw3 1 4996 1195 errors 15 10.51
+raw3 0 6191 2502 errors 15 14.41
+raw3 2 5000 1191 errors 8 8.07
+raw3 3 4987 1204 errors 3 8.57
+raw3 4 5010 1181 errors 10 8.58
+raw3 12 3805 2386 errors 28 4.22
+raw3 5 4771 1420 errors 17 8.52
+raw3 13 3792 2399 errors 26 4.43
+raw3 14 3815 2376 errors 40 4.33
+raw3 15 3576 2615 errors 38 4.75
+raw3 23 3796 2395 errors 22 4.86
+raw3 25 3580 2611 errors 29 5.05
+raw3 24 3819 2372 errors 23 5.18
+raw3 35 3567 2624 errors 17 3.62
+raw3 34 3806 2385 errors 16 3.67
+raw3 45 3590 2601 errors 29 3.78
+bridge 1 5444 1308 errors 16 11.36
+bridge 0 6752 2690 errors 22 16.79
+bridge 2 5444 1308 errors 23 10.01
+bridge 3 5450 1302 errors 6 9.4
+bridge 4 5459 1293 errors 13 9.86
+bridge 5 5211 1541 errors 22 9.74
+bridge 12 4136 2616 errors 53 4.18
+bridge 13 4142 2610 errors 30 4.14
+bridge 14 4151 2601 errors 53 4.38
+bridge 15 3903 2849 errors 49 4.45
+bridge 23 4142 2610 errors 26 5.92
+bridge 24 4151 2601 errors 42 6.14
+bridge 25 3903 2849 errors 55 5.31
+bridge 34 4157 2595 errors 22 5.15
+bridge 35 3909 2843 errors 41 4.42
+bridge 45 3918 2834 errors 40 3.96
+> calibrate integrated/scores integrated/results/calibration advanced/results/evidence/windows.csv.gz
+ track  split    method    n  errors  person_nll      nll    brier    ece15    ece10    ece20  mean_conf  wrong99
+  raw3     cv       Raw 6191      53    0.044758 0.044128 0.016547 0.014321 0.014321 0.014321   0.977118        5
+  raw3     cv      Temp 6191      53    0.041907 0.041221 0.014700 0.002750 0.002750 0.003319   0.988689       10
+  raw3     cv BranchMix 6191      53    0.030032 0.029364 0.014047 0.003367 0.002816 0.003692   0.988658        5
+  raw3 review       Raw 2502      15    0.032872 0.032807 0.013890 0.017489 0.017489 0.017489   0.976835        0
+  raw3 review      Temp 2502      15    0.023873 0.023900 0.011738 0.007279 0.007143 0.007386   0.986861        0
+  raw3 review BranchMix 2502      15    0.021768 0.021489 0.011357 0.006629 0.006629 0.006629   0.987376        0
+bridge     cv       Raw 6752      80    0.046952 0.045489 0.021617 0.012974 0.012951 0.012987   0.975276        4
+bridge     cv      Temp 6752      80    0.042635 0.040653 0.020545 0.003937 0.002753 0.004460   0.987135        6
+bridge     cv BranchMix 6752      80    0.037062 0.035520 0.019373 0.002473 0.001624 0.002842   0.987162        5
+bridge review       Raw 2690      22    0.047613 0.045242 0.016415 0.014808 0.014641 0.014641   0.977181        0
+bridge review      Temp 2690      22    0.044293 0.041131 0.014830 0.006471 0.004585 0.006289   0.987498        0
+bridge review BranchMix 2690      22    0.030089 0.028469 0.013718 0.005175 0.004058 0.006395   0.987902        0
+> mechanism integrated/results
+> factorial integrated/results/factorial
+raw3 Base linear 374
+raw3 Base rbf 412
+raw3 S561 linear 198
+raw3 S561 rbf 222
+raw3 Q561 linear 170
+raw3 Q561 rbf 245
+raw3 Flex561 linear 168
+raw3 Flex561 rbf 235
+bridge Base linear 440
+bridge Base rbf 486
+bridge S561 linear 237
+bridge S561 rbf 269
+bridge Q561 linear 257
+bridge Q561 rbf 297
+bridge Flex561 linear 264
+bridge Flex561 rbf 271
+> matched --work integrated --out integrated/results/matched --factorial integrated/results/factorial
+cv linear_Uall 496
+cv linear_Ukeep 492
+cv linear_Base 443
+cv linear_Flex 264
+cv rbf_Uall 501
+cv rbf_Ukeep 494
+cv rbf_Base 486
+cv rbf_Flex 271
+review linear_Uall 109
+review linear_Ukeep 126
+review linear_Base 151
+review linear_Flex 90
+review rbf_Uall 123
+review rbf_Ukeep 122
+review rbf_Base 130
+review rbf_Flex 57
+RBF matched both factorial predictions 13504
+Matched 128/150 starts: verified 6,752 + 2,690; held-out subjects, 48 fits, shared cases
+Shared cases with incomplete overlap, (official test row, matching values of 384): [(1092, 0)]
+> stress --work integrated --out integrated/results/stress --jobs 2
+5 LightGBM models ready 33.2 s
+rot_X-30 {'LGB': 378, 'Flex_Far': 63} 7.64 s
+clean {'LGB': 288, 'Flex_Far': 53} 10.34 s
+rot_X+30 {'LGB': 352, 'Flex_Far': 57} 6.59 s
+rot_Y-30 {'LGB': 446, 'Flex_Far': 150} 6.62 s
+rot_Y+30 {'LGB': 904, 'Flex_Far': 619} 6.58 s
+rot_Z-30 {'LGB': 1273, 'Flex_Far': 841} 6.58 s
+rot_Z+30 {'LGB': 1183, 'Flex_Far': 156} 6.55 s
+noise2_1801 {'LGB': 311, 'Flex_Far': 84} 6.59 s
+noise2_1802 {'LGB': 300, 'Flex_Far': 77} 6.58 s
+noise10_1801 {'LGB': 369, 'Flex_Far': 402} 6.56 s
+noise10_1802 {'LGB': 377, 'Flex_Far': 419} 6.57 s
+noise50_1801 {'LGB': 555, 'Flex_Far': 742} 6.57 s
+noise50_1802 {'LGB': 570, 'Flex_Far': 734} 6.54 s
+jitter2_2801 {'LGB': 288, 'Flex_Far': 58} 6.63 s
+jitter2_2802 {'LGB': 287, 'Flex_Far': 63} 6.61 s
+jitter8_2801 {'LGB': 301, 'Flex_Far': 80} 6.62 s
+jitter8_2802 {'LGB': 298, 'Flex_Far': 75} 6.81 s
+hold5 {'LGB': 293, 'Flex_Far': 60} 7.0 s
+linear5 {'LGB': 303, 'Flex_Far': 61} 7.35 s
+hold25 {'LGB': 406, 'Flex_Far': 273} 8.03 s
+linear25 {'LGB': 380, 'Flex_Far': 247} 7.82 s
+dead_aX {'LGB': 5003, 'Flex_Far': 4645, 'SpareLR': 547} 10.64 s
+dead_aY {'LGB': 710, 'Flex_Far': 1323, 'SpareLR': 453} 13.26 s
+dead_aZ {'LGB': 380, 'Flex_Far': 2639, 'SpareLR': 335} 11.13 s
+dead_gX {'LGB': 2366, 'Flex_Far': 1489, 'SpareLR': 480} 13.44 s
+dead_gY {'LGB': 346, 'Flex_Far': 888, 'SpareLR': 383} 11.28 s
+dead_gZ {'LGB': 341, 'Flex_Far': 457, 'SpareLR': 406} 8.18 s
+Stress replay OK 6191 windows, 27 paired scenarios, clean errors {'LGB': 288, 'Flex_Far': 53}
+> transfer integrated/results
+> noise --work integrated --out integrated/results/noise --stress integrated/results/stress
+acc_only 1801 errors 235
+gyro_only 1801 errors 284
+acc_only 1802 errors 233
+gyro_only 1802 errors 267
+Sensor decomposition checked 6191 rows
+> cost --work integrated --out integrated/results/cost
+historical errors {'LR': 133, 'SVM': 137, 'LGB': 97, 'FlexRBF': 55, 'Flex_Far': 15}
+starting interleaved measurement
+timed round 1 records so far 580
+timed round 2 records so far 1160
+timed round 3 records so far 1740
+   model    n  errors      acc     bytes    rss_mib  warm_rss_mib  feature_p50_ms  feature_p95_ms  predict_p50_ms  predict_p95_ms  total_p50_ms  total_p95_ms  cpu_p50_ms  cpu_p95_ms  round1_p50_ms  round2_p50_ms  round3_p50_ms  batch32_per_s  pareto
+      LR 2502     133 0.946843     39280   0.000000      0.687500        2.332521        2.415250        0.071208        0.095856      2.406480      2.507984      2.4050     2.50625       2.393729       2.404625       2.419563    3206.287864    True
+     SVM 2502     137 0.945244   2789326   6.578125      7.328125        2.338583        2.428206        0.132355        0.162600      2.471854      2.575440      2.4715     2.57485       2.459084       2.475229       2.484021    2853.928472   False
+     LGB 2502      97 0.961231    741628  10.546875     11.406250        2.338729        2.426841        0.089542        0.103231      2.423688      2.526192      2.4225     2.52485       2.406709       2.426292       2.435646    2855.471514    True
+ FlexRBF 2502      55 0.978018   7002989  20.406250     21.187500        3.716729        3.822529        0.316500        0.345425      4.037896      4.157363      4.0350     4.15740       4.016938       4.038646       4.056354    1334.623448    True
+Flex_Far 2502      15 0.994005 106013554 426.140625    446.328125        3.692333        3.781304        6.968667        7.115629     10.657854     10.846625     10.6535    10.84480      10.626938      10.669042      10.700875     793.148116    True
+Rebuilt: integrated/results
