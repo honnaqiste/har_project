@@ -1,0 +1,11 @@
+> python src/evaluate.py
+raw3_cv [('FlatAlign', 209), ('FlatAug', 239), ('Final', 160), ('sCross', 184), ('Fixed', 121), ('Nested', 151), ('Spectrum', 81), ('VNested', 84), ('VFlat', 108)]
+raw3_review [('FlatAlign', 59), ('FlatAug', 61), ('Final', 65), ('sCross', 64), ('Fixed', 72), ('Nested', 72), ('Spectrum', 18), ('VNested', 18), ('VFlat', 36)]
+bridge_cv [('FlatAlign', 263), ('FlatAug', 264), ('Final', 198), ('sCross', 253), ('Fixed', 193), ('Nested', 197), ('Spectrum', 107), ('VNested', 108), ('VFlat', 143)]
+bridge_review [('FlatAlign', 81), ('FlatAug', 89), ('Final', 88), ('sCross', 93), ('Fixed', 86), ('Nested', 78), ('Spectrum', 24), ('VNested', 26), ('VFlat', 57)]
+> python src/validate.py
+raw3 Fixed {'track': 'raw3', 'model': 'Fixed', 'n': 2502, 'mismatch': 0, 'max_score_diff': 6.234664440274429e-08, 'batch_single_max': 3.1911253639549386e-08, 'raw_checked': 32}
+raw3 Spectrum {'track': 'raw3', 'model': 'Spectrum', 'n': 2502, 'mismatch': 0, 'max_score_diff': 1.2083780982496961e-06, 'batch_single_max': 1.022526268171231e-08, 'raw_checked': 32}
+bridge Fixed {'track': 'bridge', 'model': 'Fixed', 'n': 2690, 'mismatch': 0, 'max_score_diff': 6.085355064300302e-08, 'batch_single_max': 2.713373005620856e-08, 'raw_checked': 32}
+bridge Spectrum {'track': 'bridge', 'model': 'Spectrum', 'n': 2690, 'mismatch': 0, 'max_score_diff': 1.0002671904096871e-06, 'batch_single_max': 1.9524399080816934e-07, 'raw_checked': 32}
+Completed audits of all routes and selections.

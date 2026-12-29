@@ -1,0 +1,8 @@
+uci train (7352, 561) 21
+uci test (2947, 561) 9
+raw3 train (6191, 561) 21
+raw3 test (2502, 561) 9
+train {'same': 7072, 'discontinuous': 320, 'ambiguous': 0, 'kept': 6752}
+bridge train (6752, 561) 21
+test {'same': 2827, 'discontinuous': 137, 'ambiguous': 0, 'kept': 2690}
+bridge test (2690, 561) 9

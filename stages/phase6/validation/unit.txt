@@ -1,0 +1,17 @@
+> -m unittest discover -s tests -v
+test_150 (test_six.Contract.test_150) ... ok
+test_bad_shape (test_six.Contract.test_bad_shape) ... ok
+test_common_rotation (test_six.Contract.test_common_rotation) ... ok
+test_group_and_triple (test_six.Contract.test_group_and_triple) ... ok
+test_locks (test_six.Contract.test_locks) ... ok
+test_no_context (test_six.Contract.test_no_context) ... ok
+test_reversal (test_six.Contract.test_reversal) ... ok
+test_routing (test_six.Contract.test_routing) ... ok
+test_strict_limit (test_six.Contract.test_strict_limit) ... ok
+test_width (test_six.Contract.test_width) ... ok
+test_zeros (test_six.Contract.test_zeros) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.048s
+
+OK

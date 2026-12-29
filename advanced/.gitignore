@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+runs/
+models/
+cache/
+inputs/*.zip
+.DS_Store
+OFFLINE.sha256

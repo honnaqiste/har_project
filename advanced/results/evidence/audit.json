@@ -1,0 +1,28 @@
+{
+  "base": "24d1b1cac7c00d6570cec17a5f08ab8599708e2a",
+  "blocks": 10,
+  "bootstrap": {
+    "interval": "percentile 0.025 0.975",
+    "seed": 20261227,
+    "trials": 20000,
+    "unit": "subject"
+  },
+  "estimates": 154,
+  "input_csv_count": 33,
+  "model_comparisons": 108,
+  "person_scores": 2346,
+  "posthoc_refits": 120,
+  "repeat_scores": 60,
+  "rows": {
+    "bridge/cv": 6752,
+    "bridge/hard": 851,
+    "bridge/loso": 6752,
+    "bridge/review": 2690,
+    "raw3/cv": 6191,
+    "raw3/hard": 776,
+    "raw3/loso": 6191,
+    "raw3/review": 2502,
+    "uci/cv": 7352,
+    "uci/review": 2947
+  }
+}

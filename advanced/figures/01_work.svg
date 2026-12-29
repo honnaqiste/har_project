@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原测试集上五个基准模型的错误构成" viewBox="0 0 1000 345" width="1000" height="345" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>原测试集上五个基准模型的错误构成</title>
+<rect x="0" y="0" width="1000" height="345" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<line x1="162" y1="275" x2="686" y2="275" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="162" y1="65" x2="162" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="162" y1="275" x2="162" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="162" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="249.333" y1="65" x2="249.333" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="249.333" y1="275" x2="249.333" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="249.333" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">50</text>
+<line x1="336.667" y1="65" x2="336.667" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="336.667" y1="275" x2="336.667" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="336.667" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">100</text>
+<line x1="424" y1="65" x2="424" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="424" y1="275" x2="424" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="424" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">150</text>
+<line x1="511.333" y1="65" x2="511.333" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="511.333" y1="275" x2="511.333" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="511.333" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">200</text>
+<line x1="598.667" y1="65" x2="598.667" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="598.667" y1="275" x2="598.667" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="598.667" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">250</text>
+<line x1="686" y1="65" x2="686" y2="274" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="686" y1="275" x2="686" y2="281" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="686" y="302" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">300</text>
+<text x="424" y="332" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">误判窗口数</text>
+<rect x="160" y="12" width="18" height="15" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="187" y="26" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">坐站互判</text>
+<rect x="316" y="12" width="18" height="15" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<text x="343" y="26" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">动态活动间误判</text>
+<rect x="544" y="12" width="18" height="15" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="571" y="26" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">其他</text>
+<text x="779" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">坐站</text>
+<text x="885" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">动态</text>
+<text x="992" y="26" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">总计</text>
+<text x="6" y="84" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">线性 SVM</text>
+<rect x="162" y="68" width="134.493" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="296.493" y="68" width="69.8667" height="20" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<rect x="366.36" y="68" width="3.49333" height="20" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="779" y="84" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">77</text>
+<text x="885" y="84" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">40</text>
+<text x="992" y="84" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">119</text>
+<text x="6" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">逻辑回归</text>
+<rect x="162" y="112" width="122.267" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="284.267" y="112" width="103.053" height="20" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<rect x="387.32" y="112" width="10.48" height="20" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="779" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">70</text>
+<text x="885" y="128" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">59</text>
+<text x="992" y="128" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">135</text>
+<text x="6" y="172" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">LightGBM</text>
+<rect x="162" y="156" width="122.267" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="284.267" y="156" width="111.787" height="20" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<rect x="396.053" y="156" width="5.24" height="20" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="779" y="172" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">70</text>
+<text x="885" y="172" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">64</text>
+<text x="992" y="172" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">137</text>
+<text x="6" y="216" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">随机森林</text>
+<rect x="162" y="200" width="106.547" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="268.547" y="200" width="190.387" height="20" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<rect x="458.933" y="200" width="0" height="20" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="779" y="216" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">61</text>
+<text x="885" y="216" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">109</text>
+<text x="992" y="216" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">170</text>
+<text x="6" y="260" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">K 近邻</text>
+<rect x="162" y="244" width="199.12" height="20" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<rect x="361.12" y="244" width="268.987" height="20" fill="#8c9ca8" stroke="none" stroke-width="1.2"/>
+<rect x="630.107" y="244" width="19.2133" height="20" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="779" y="260" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">114</text>
+<text x="885" y="260" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">154</text>
+<text x="992" y="260" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">279</text>
+</svg>

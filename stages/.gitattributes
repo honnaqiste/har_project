@@ -1,0 +1,10 @@
+# Input and output bytes are checked against the stage manifests.
+* -text
+*.csv -diff linguist-generated=true
+*.npz binary linguist-generated=true
+*.npy binary linguist-generated=true
+*.svg -diff linguist-generated=true
+*.png binary linguist-generated=true
+**/validation/** linguist-generated=true
+**/results/** linguist-generated=true
+SHA256SUMS linguist-generated=true

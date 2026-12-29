@@ -1,0 +1,82 @@
+verified inputs/plan.sha256 2
+> src/prepare.py
+uci train (7352, 561) 21
+uci test (2947, 561) 9
+raw3 train (6191, 561) 21
+raw3 test (2502, 561) 9
+train {'same': 7072, 'discontinuous': 320, 'ambiguous': 0, 'kept': 6752}
+bridge train (6752, 561) 21
+test {'same': 2827, 'discontinuous': 137, 'ambiguous': 0, 'kept': 2690}
+bridge test (2690, 561) 9
+> src/spectrum.py train
+raw3 train 9.094947017729282e-13 (6191, 561)
+bridge train 6.821210263296962e-13 (6752, 561)
+> src/augment.py
+> src/micro.py train
+raw3 train (6191, 561) 8.881784197001252e-16
+bridge train (6752, 561) 6.661338147750939e-16
+> src/extras.py train
+raw3 train 6191 37
+bridge train 6752 37
+> src/delta.py train
+raw3 train 6191 Q561
+bridge train 6752 Q561
+> src/scales.py train
+raw3 train 6191
+bridge train 6752
+> src/shift.py
+raw3 2115 2283
+bridge 2324 2492
+> src/export.py raw3
+raw3 base 4566 857
+raw3 hybrid 6681 1030
+> src/export.py bridge
+bridge base 4984 958
+bridge hybrid 7308 1131
+bridge tilt 4984 627
+9287bba1b1656aa9ffdded9b3c9a1ce943d13705c591220ff29f1c5516c81b1b  models/bridge_micro.npz
+49572f70e251e78931edc14a589274c1a6160fcfe0e1ecc9d295b3f68f1cb3bc  models/bridge_spectrum.npz
+f131f1571874ab786bf7eb4407d7112389d6ae13652480947d39d5649ff3c967  models/raw3_micro.npz
+5fee30683fc39c2d376cb8dbb4e4bc5df11a0fa3f8d42b98bd3fdc8d1716de29  models/raw3_spectrum.npz
+> -m unittest discover -s tests -v
+test_150 (test_six.Contract.test_150) ... ok
+test_bad_shape (test_six.Contract.test_bad_shape) ... ok
+test_common_rotation (test_six.Contract.test_common_rotation) ... ok
+test_group_and_triple (test_six.Contract.test_group_and_triple) ... ok
+test_locks (test_six.Contract.test_locks) ... ok
+test_no_context (test_six.Contract.test_no_context) ... ok
+test_reversal (test_six.Contract.test_reversal) ... ok
+test_routing (test_six.Contract.test_routing) ... ok
+test_strict_limit (test_six.Contract.test_strict_limit) ... ok
+test_width (test_six.Contract.test_width) ... ok
+test_zeros (test_six.Contract.test_zeros) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.050s
+
+OK
+5 站立 [0.0, 0.0, 0.0, 0.033537, 0.966463, 0.0]
+5 站立 [0.0, 0.0, 0.0, 0.033537, 0.966463, 0.0]
+5 站立 [0.0, 0.0, 0.0, 0.316129, 0.683871, 0.0]
+5 站立 [0.0, 0.0, 0.0, 0.316129, 0.683871, 0.0]
+raw3 test 3.410605131648481e-13 (2502, 561)
+bridge test 3.410605131648481e-13 (2690, 561)
+raw3 test (2502, 561) 8.881784197001252e-16
+bridge test (2690, 561) 3.3306690738754696e-16
+raw3 test 2502 Q561
+bridge test 2690 Q561
+raw3 Quartet 0 1.4836402153217687e-06 0.0 4.95560238400472e-08
+raw3 Compact 0 3.7265228223226643e-06 0.0 2.09524445411724e-07
+raw3 Nested 0 1.4836402153217687e-06 0.0 4.95560238400472e-08
+raw3 SplitHard 0 3.946810376742604e-06 0.0 3.336650137297781e-07
+raw3 QuietHard 0 6.196580830675202e-06 0.0 2.579849525709277e-07
+raw3 HybridSplitHard 0 4.2897451055790015e-06 0.0 3.80468501856579e-07
+raw3 HybridQuietSoft 0 3.7265228223226643e-06 0.0 2.09524445411724e-07
+bridge Quartet 0 1.5920237075306432e-06 0.0 9.314624969669616e-07
+bridge Compact 0 2.5781632198018656e-06 0.0 4.4295786534309656e-06
+bridge Nested 0 2.0057758107761003e-06 0.0 1.2652520278017e-07
+bridge SplitHard 0 3.8036641214489464e-06 0.0 2.6456992880952157e-06
+bridge QuietHard 0 5.586904451515551e-06 0.0 3.79949782436384e-06
+bridge HybridSplitHard 0 4.4949207900213395e-06 0.0 3.5403206579687208e-06
+bridge HybridQuietSoft 0 2.393791465937767e-06 0.0 3.1230185937869415e-06
+same full review replay

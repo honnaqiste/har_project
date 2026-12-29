@@ -1,0 +1,10 @@
+{
+  "uci240.zip": [
+    "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+    "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+  ],
+  "uci341.zip": [
+    "https://archive.ics.uci.edu/static/public/341/smartphone+based+recognition+of+human+activities+and+postural+transitions.zip",
+    "4ac4ae064227c07045a99551876b54d204837e995e298b6488559e209b3deb09"
+  ]
+}

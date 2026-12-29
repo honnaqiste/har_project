@@ -1,0 +1,13 @@
+split,source,wrong_models,n,soft_errors,eligible,kept_errors
+cv,refit,0,6113,0,5617,18
+cv,refit,1,523,0,474,4
+cv,refit,2,289,36,264,12
+cv,refit,3,156,106,149,7
+cv,refit,4,157,156,146,17
+cv,refit,5,114,114,102,22
+review,upstream,0,2510,0,2301,3
+review,upstream,1,212,0,185,7
+review,upstream,2,125,12,113,1
+review,upstream,3,48,33,42,5
+review,upstream,4,26,26,24,4
+review,upstream,5,26,26,25,2

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flex_Far 的单窗分类路径" viewBox="0 0 1000 380" width="1000" height="380" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>Flex_Far 的单窗分类路径</title>
+<rect x="0" y="0" width="1000" height="380" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<rect x="4" y="137" width="147" height="68" fill="#ffffff" stroke="#919ba4" stroke-width="1.45"/>
+<text x="77.5" y="166" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">六轴信号</text>
+<text x="77.5" y="192" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">150 × 6</text>
+<line x1="151" y1="171" x2="173" y2="171" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M172 166l10 5-10 5Z" fill="#48505a"/>
+<rect x="182" y="137" width="142" height="68" fill="#eff5fa" stroke="#14649B" stroke-width="1.45"/>
+<text x="253" y="166" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">Flex561</text>
+<text x="253" y="192" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">单窗统计量</text>
+<line x1="324" y1="171" x2="346" y2="171" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M345 166l10 5-10 5Z" fill="#48505a"/>
+<rect x="355" y="137" width="128" height="68" fill="#ffffff" stroke="#919ba4" stroke-width="1.45"/>
+<text x="419" y="166" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">动静分类</text>
+<text x="419" y="192" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">SVM</text>
+<line x1="483" y1="171" x2="516" y2="171" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<line x1="516" y1="61" x2="516" y2="241" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<line x1="516" y1="61" x2="572" y2="61" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M571 56l10 5-10 5Z" fill="#48505a"/>
+<text x="548" y="51" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">动态</text>
+<line x1="516" y1="241" x2="572" y2="241" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M571 236l10 5-10 5Z" fill="#48505a"/>
+<text x="548" y="231" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">静态</text>
+<rect x="581" y="27" width="178" height="68" fill="#eff5fa" stroke="#14649B" stroke-width="1.45"/>
+<text x="670" y="56" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">步态与频谱</text>
+<text x="670" y="82" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">三分类</text>
+<rect x="581" y="207" width="178" height="68" fill="#ffffff" stroke="#919ba4" stroke-width="1.45"/>
+<text x="670" y="236" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">重力方向</text>
+<text x="670" y="262" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">区分躺卧</text>
+<line x1="759" y1="61" x2="809" y2="61" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M808 56l10 5-10 5Z" fill="#48505a"/>
+<rect x="818" y="37" width="176" height="48" fill="#ffffff" stroke="#919ba4" stroke-width="1.45"/>
+<text x="906" y="67" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">步行、上楼、下楼</text>
+<line x1="759" y1="241" x2="785" y2="241" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<line x1="785" y1="156" x2="785" y2="276" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<line x1="785" y1="156" x2="809" y2="156" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M808 151l10 5-10 5Z" fill="#48505a"/>
+<rect x="818" y="132" width="176" height="48" fill="#ffffff" stroke="#919ba4" stroke-width="1.45"/>
+<text x="906" y="162" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">躺卧</text>
+<line x1="785" y1="276" x2="809" y2="276" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M808 271l10 5-10 5Z" fill="#48505a"/>
+<rect x="818" y="242" width="176" height="68" fill="#eff5fa" stroke="#14649B" stroke-width="1.45"/>
+<text x="906" y="271" font-size="18" fill="#1b2229" font-weight="700" text-anchor="middle">坐站分类</text>
+<text x="906" y="297" font-size="17" fill="#48505a" font-weight="400" text-anchor="middle">微运动与姿态</text>
+<line x1="906" y1="310" x2="906" y2="337" stroke="#48505a" stroke-width="1.65" stroke-dasharray="none"/>
+<path d="M901 332l5 10 5-10Z" fill="#48505a"/>
+<text x="906" y="367" font-size="19" fill="#1b2229" font-weight="700" text-anchor="middle">静坐、站立</text>
+<text x="4" y="336" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">训练时，对加速度与角速度信号施加相同的旋转。</text>
+<text x="4" y="365" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">分类时仅读取当前窗口，不使用受试者编号或相邻窗口。</text>
+</svg>

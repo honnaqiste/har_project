@@ -1,0 +1,27 @@
+{
+  "track": "raw3",
+  "split": "cv",
+  "plan_sha256": "6ecfb008d55f4a117057a272aaedf7743cecc6c7ca87db220200e7bebd226654",
+  "n": 6191,
+  "people": 21,
+  "scenarios": 27,
+  "baseline_clean_feature_matches": 6191,
+  "flex_clean_feature_matches": 6191,
+  "flex_feature_checks_per_perturbation": 384,
+  "clean_false_alarm": 0,
+  "dead_axis_true_alarms": 37146,
+  "clean_errors": {
+    "LGB": 288,
+    "Flex_Far": 53
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "pandas": "2.3.3"
+  },
+  "resample_seed": 82307,
+  "person_draws": 20000,
+  "predictions_sha256": "b4b81e925ffd8e91d9706cf4e05cf9512750e47d2e4665162f37514085be5eae"
+}

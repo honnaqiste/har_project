@@ -1,0 +1,36 @@
+{
+  "version": 7,
+  "scope": "21 participants only, both sources, development CV",
+  "fixed": "Flex_Far",
+  "static_block": "Flex",
+  "static_params": [
+    0.5,
+    4,
+    0.12,
+    0.16,
+    -1
+  ],
+  "gait": "Hip90",
+  "extra_columns": [
+    7,
+    4
+  ],
+  "shortlist": [
+    "Neutral",
+    "Mid",
+    "Near",
+    "Far",
+    "Q",
+    "S"
+  ],
+  "criterion": "Minimize the maximum pooled error rate across tracks, then total errors, then maximize mean participant macro F1. Local check separately.",
+  "inner": "For each source separately, minimize sit/stand errors then mean per-person sit/stand error then listed order, training-only original person groups. Refit the winner on all available training subjects. Only the static decision is selected.",
+  "stress": [
+    "LOSO",
+    "simultaneous 5 6 7",
+    "rotation seeds 410 to 414",
+    "5 new 5-way partitions seeds 70701 to 70705",
+    "previous nine"
+  ],
+  "interpretation": "Development history seen. Neither fresh data nor an external timestamp."
+}

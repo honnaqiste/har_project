@@ -1,0 +1,33 @@
+raw3_cv        FlatAlign  209 / 6191  96.6241%   person F1 96.4598%
+raw3_cv        Final      160 / 6191  97.4156%   person F1 97.4098%
+raw3_cv        VFlat      108 / 6191  98.2555%   person F1 98.2789%
+raw3_cv        Fixed      121 / 6191  98.0455%   person F1 97.9312%
+raw3_cv        Nested     151 / 6191  97.5610%   person F1 97.4208%
+raw3_cv        Spectrum    81 / 6191  98.6916%   person F1 98.6559%
+raw3_cv        VNested     84 / 6191  98.6432%   person F1 98.6029%
+verified 192 prediction columns
+raw3_review    FlatAlign   59 / 2502  97.6419%   person F1 97.5490%
+raw3_review    Final       65 / 2502  97.4021%   person F1 97.2112%
+raw3_review    VFlat       36 / 2502  98.5612%   person F1 98.5780%
+raw3_review    Fixed       72 / 2502  97.1223%   person F1 96.9400%
+raw3_review    Nested      72 / 2502  97.1223%   person F1 96.9400%
+raw3_review    Spectrum    18 / 2502  99.2806%   person F1 99.2660%
+raw3_review    VNested     18 / 2502  99.2806%   person F1 99.2660%
+verified 192 prediction columns
+bridge_cv      FlatAlign  263 / 6752  96.1049%   person F1 95.9238%
+bridge_cv      Final      198 / 6752  97.0675%   person F1 96.9246%
+bridge_cv      VFlat      143 / 6752  97.8821%   person F1 97.9401%
+bridge_cv      Fixed      193 / 6752  97.1416%   person F1 96.9277%
+bridge_cv      Nested     197 / 6752  97.0823%   person F1 96.8274%
+bridge_cv      Spectrum   107 / 6752  98.4153%   person F1 98.3746%
+bridge_cv      VNested    108 / 6752  98.4005%   person F1 98.3083%
+verified 192 prediction columns
+bridge_review  FlatAlign   81 / 2690  96.9888%   person F1 96.7898%
+bridge_review  Final       88 / 2690  96.7286%   person F1 96.4646%
+bridge_review  VFlat       57 / 2690  97.8810%   person F1 97.8958%
+bridge_review  Fixed       86 / 2690  96.8030%   person F1 96.5084%
+bridge_review  Nested      78 / 2690  97.1004%   person F1 96.8371%
+bridge_review  Spectrum    24 / 2690  99.1078%   person F1 99.0897%
+bridge_review  VNested     26 / 2690  99.0335%   person F1 99.0070%
+verified 192 prediction columns
+All columns and paired changes agree. Both model selection locks pass.

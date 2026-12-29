@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一起点的五组对照，误判率与错误数" viewBox="0 0 1000 362" width="1000" height="362" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>同一起点的五组对照，误判率与错误数</title>
+<rect x="0" y="0" width="1000" height="362" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<line x1="249" y1="289" x2="703" y2="289" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="249" y1="55" x2="249" y2="288" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="249" y1="289" x2="249" y2="295" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="249" y="316" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="362.5" y1="55" x2="362.5" y2="288" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="362.5" y1="289" x2="362.5" y2="295" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="362.5" y="316" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">2</text>
+<line x1="476" y1="55" x2="476" y2="288" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="476" y1="289" x2="476" y2="295" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="476" y="316" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">4</text>
+<line x1="589.5" y1="55" x2="589.5" y2="288" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="589.5" y1="289" x2="589.5" y2="295" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="589.5" y="316" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">6</text>
+<line x1="703" y1="55" x2="703" y2="288" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="703" y1="289" x2="703" y2="295" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="703" y="316" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">8</text>
+<text x="477" y="350" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">误判率（%）</text>
+<text x="4" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">训练条件</text>
+<circle cx="265" cy="17" r="5.6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<text x="280" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">开发五折（6,752 窗）</text>
+<text x="844" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">五折错窗数</text>
+<polygon points="468.4,17 475,10.4 481.6,17 475,23.6" fill="#B24A21"/>
+<text x="490" y="23" font-size="17" fill="#1b2229" font-weight="400" text-anchor="start">原测试集（2,690 窗）</text>
+<text x="988" y="23" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">测试错窗数</text>
+<line x1="4" y1="40" x2="993" y2="40" stroke="#919ba4" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="6" y="74" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">官方特征，全部训练窗</text>
+<line x1="665.884" y1="68" x2="478.954" y2="68" stroke="#48505a" stroke-width="1.7" stroke-dasharray="none"/>
+<circle cx="665.884" cy="68" r="6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<polygon points="471.954,68 478.954,61 485.954,68 478.954,75" fill="#B24A21"/>
+<text x="844" y="74" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">496</text>
+<text x="988" y="74" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">109</text>
+<text x="6" y="121" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">官方特征，可重接训练窗</text>
+<line x1="662.522" y1="115" x2="514.818" y2="115" stroke="#48505a" stroke-width="1.7" stroke-dasharray="none"/>
+<circle cx="662.522" cy="115" r="6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<polygon points="507.818,115 514.818,108 521.818,115 514.818,122" fill="#B24A21"/>
+<text x="844" y="121" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">492</text>
+<text x="988" y="121" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">126</text>
+<text x="6" y="168" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">三秒基础特征</text>
+<line x1="621.338" y1="162" x2="567.559" y2="162" stroke="#48505a" stroke-width="1.7" stroke-dasharray="none"/>
+<circle cx="621.338" cy="162" r="6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<polygon points="560.559,162 567.559,155 574.559,162 567.559,169" fill="#B24A21"/>
+<text x="844" y="168" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">443</text>
+<text x="988" y="168" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">151</text>
+<text x="6" y="215" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">Flex561 + 线性 SVM</text>
+<line x1="470.89" y1="209" x2="438.87" y2="209" stroke="#48505a" stroke-width="1.7" stroke-dasharray="none"/>
+<circle cx="470.89" cy="209" r="6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<polygon points="431.87,209 438.87,202 445.87,209 438.87,216" fill="#B24A21"/>
+<text x="844" y="215" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">264</text>
+<text x="988" y="215" font-size="19" fill="#1b2229" font-weight="400" text-anchor="end">90</text>
+<text x="6" y="262" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">Flex561 + 分层分类器</text>
+<line x1="316.239" y1="256" x2="295.413" y2="256" stroke="#48505a" stroke-width="1.7" stroke-dasharray="none"/>
+<circle cx="316.239" cy="256" r="6" fill="#14649B" stroke="#14649B" stroke-width="1.9"/>
+<polygon points="288.413,256 295.413,249 302.413,256 295.413,263" fill="#B24A21"/>
+<text x="844" y="262" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">80</text>
+<text x="988" y="262" font-size="19" fill="#1b2229" font-weight="700" text-anchor="end">22</text>
+</svg>

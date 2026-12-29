@@ -1,0 +1,14 @@
+raw3 cv QSmooth 105/6191  Quartet 58/6191  Flex 53/6191
+raw3 loso QSmooth 102/6191  Quartet 62/6191  Flex 56/6191
+raw3 hard QSmooth 41/776  Quartet 40/776  Flex 28/776
+raw3 review QSmooth 47/2502  Quartet 19/2502  Flex 15/2502
+raw3 seed 5 of 5 above 99%
+raw3 group 3 of 5 above 99%
+bridge cv QSmooth 142/6752  Quartet 95/6752  Flex 80/6752
+bridge loso QSmooth 146/6752  Quartet 95/6752  Flex 89/6752
+bridge hard QSmooth 47/851  Quartet 47/851  Flex 44/851
+bridge review QSmooth 44/2690  Quartet 23/2690  Flex 22/2690
+bridge seed 0 of 5 above 99%
+bridge group 0 of 5 above 99%
+OK 40 addback fits, 80 deletions, 18 conditions
+OK 74 main model metrics 60 repeated metrics 40 pairs 1050 person rows

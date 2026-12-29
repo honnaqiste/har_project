@@ -1,0 +1,9 @@
+>> src/verify.py
+Git object and UCI archive checks: 8
+checking raw3
+base layers, folds, thresholds, confusion matrices, probabilities, error counts and 31 soft subsets OK
+checking uci
+base layers, folds, thresholds, confusion matrices, probabilities, error counts and 31 soft subsets OK
+all 37 scenarios × 8,693 rows, fallback and support policies OK
+strong singleton, label-swap audit and robustness adjusted for clean gain OK
+{"status": "PASS", "participants": 30, "windows": 18992, "stress_records": 321641}

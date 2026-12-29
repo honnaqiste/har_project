@@ -1,0 +1,37 @@
+Integrity: 230
+> evidence --replay --out advanced/results/evidence
+{"base": "24d1b1cac7c00d6570cec17a5f08ab8599708e2a", "blocks": 10, "bootstrap": {"interval": "percentile 0.025 0.975", "seed": 20261227, "trials": 20000, "unit": "subject"}, "estimates": 154, "input_csv_count": 33, "model_comparisons": 108, "person_scores": 2346, "posthoc_refits": 120, "repeat_scores": 60, "rows": {"bridge/cv": 6752, "bridge/hard": 851, "bridge/loso": 6752, "bridge/review": 2690, "raw3/cv": 6191, "raw3/hard": 776, "raw3/loso": 6191, "raw3/review": 2502, "uci/cv": 7352, "uci/review": 2947}}
+> sensitivity --replay
+subsets.csv 322
+segments.csv 4186
+summary.csv 7
+> audit
+18,135 matching decisions / 80 policies / 26 legacy cases / 16 feature-kernel cells / stress baseline OK
+> matched --replay --out advanced/results/matched --factorial advanced/results/factorial
+RBF matched both factorial predictions 13504
+Matched 128/150 starts: verified 6,752 + 2,690; held-out subjects, 48 fits, shared cases
+> stress --replay --out advanced/results/stress
+Stress replay OK 6191 windows, 27 paired scenarios, clean errors {'LGB': 288, 'Flex_Far': 53}
+> cost --replay --out advanced/results/cost
+Replayed five-model cost summary.
+> cost --replay --out advanced/results/cost_repeat
+Replayed five-model cost summary.
+> noise --replay --out advanced/results/noise --stress advanced/results/stress
+Sensor decomposition checked 6191 rows
+> numeric_check
+ track  split    method    n  errors  person_nll      nll    brier    ece15    ece10    ece20  mean_conf  wrong99
+  raw3     cv       Raw 6191      53    0.044758 0.044128 0.016547 0.014321 0.014321 0.014321   0.977118        5
+  raw3     cv      Temp 6191      53    0.041907 0.041221 0.014700 0.002750 0.002750 0.003319   0.988689       10
+  raw3     cv BranchMix 6191      53    0.030032 0.029364 0.014047 0.003367 0.002816 0.003692   0.988658        5
+  raw3 review       Raw 2502      15    0.032872 0.032807 0.013890 0.017489 0.017489 0.017489   0.976835        0
+  raw3 review      Temp 2502      15    0.023873 0.023900 0.011738 0.007279 0.007143 0.007386   0.986861        0
+  raw3 review BranchMix 2502      15    0.021768 0.021489 0.011357 0.006629 0.006629 0.006629   0.987376        0
+bridge     cv       Raw 6752      80    0.046952 0.045489 0.021617 0.012974 0.012951 0.012987   0.975276        4
+bridge     cv      Temp 6752      80    0.042635 0.040653 0.020545 0.003937 0.002753 0.004460   0.987135        6
+bridge     cv BranchMix 6752      80    0.037062 0.035520 0.019373 0.002473 0.001624 0.002842   0.987162        5
+bridge review       Raw 2690      22    0.047613 0.045242 0.016415 0.014808 0.014641 0.014641   0.977181        0
+bridge review      Temp 2690      22    0.044293 0.041131 0.014830 0.006471 0.004585 0.006289   0.987498        0
+bridge review BranchMix 2690      22    0.030089 0.028469 0.013718 0.005175 0.004058 0.006395   0.987902        0
+Paired delay: 14.924 ms, 323/324 slower
+Paired delay: 6.626 ms, 324/324 slower
+Verified factorial, calibration, selective response and clean-to-stress transfer.

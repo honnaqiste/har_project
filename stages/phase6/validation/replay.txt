@@ -1,0 +1,45 @@
+> src/analysis.py
+raw3 cv 355 {'VFlat': 108, 'Spectrum': 81, 'VNested': 84, 'QFlat': 108, 'ABC': 81, 'B': 74, 'OldNested': 83, 'Quartet': 58, 'Compact': 60, 'Nested': 66}
+raw3 review 197 {'VFlat': 36, 'Spectrum': 18, 'VNested': 18, 'QFlat': 30, 'ABC': 22, 'B': 25, 'OldNested': 20, 'Quartet': 19, 'Compact': 18, 'Nested': 19}
+bridge cv 355 {'VFlat': 143, 'Spectrum': 107, 'VNested': 108, 'QFlat': 134, 'ABC': 108, 'B': 101, 'OldNested': 108, 'Quartet': 95, 'Compact': 100, 'Nested': 99}
+bridge review 197 {'VFlat': 57, 'Spectrum': 24, 'VNested': 26, 'QFlat': 33, 'ABC': 23, 'B': 22, 'OldNested': 29, 'Quartet': 23, 'Compact': 22, 'Nested': 23}
+> src/diagnostics.py
+raw3 changed or shared {'shared': 44, 'fixed': 32, 'added': 9}
+bridge changed or shared {'shared': 59, 'fixed': 28, 'added': 16}
+> src/matched.py
+ feature  angle  n  pairs  sit  stand    avg  median  minimum
+    diff      1 19   3522  317    509 0.8200  0.8780   0.5385
+    diff      2 20   8000  411    807 0.8528  0.8754   0.5763
+    diff      5 20  19527  611   1050 0.8515  0.8706   0.6286
+    diff    180 21  63599 1090   1193 0.8584  0.8688   0.7289
+   floor      1 19   3522  317    509 0.8392  0.9031   0.3333
+   floor      2 20   8000  411    807 0.8309  0.8633   0.4633
+   floor      5 20  19527  611   1050 0.8236  0.8291   0.5809
+   floor    180 21  63599 1090   1193 0.8417  0.8713   0.5935
+high_low      1 19   3522  317    509 0.8108  0.8759   0.4000
+high_low      2 20   8000  411    807 0.8530  0.8711   0.5052
+high_low      5 20  19527  611   1050 0.8657  0.8837   0.6038
+high_low    180 21  63599 1090   1193 0.8689  0.8873   0.7043
+     rms      1 19   3522  317    509 0.7984  0.8932   0.3396
+     rms      2 20   8000  411    807 0.8150  0.8472   0.5424
+     rms      5 20  19527  611   1050 0.8049  0.8230   0.6039
+     rms    180 21  63599 1090   1193 0.8201  0.8382   0.5791
+    tilt      1 19   3522  317    509 0.4124  0.3800   0.0000
+    tilt      2 20   8000  411    807 0.4530  0.3995   0.0488
+    tilt      5 20  19527  611   1050 0.4946  0.4632   0.0113
+    tilt    180 21  63599 1090   1193 0.5823  0.6188   0.0034
+> src/validation.py
+raw3 Quartet 0 1.4836402153217687e-06 0.0 4.95560238400472e-08
+raw3 Compact 0 3.7265228223226643e-06 0.0 2.09524445411724e-07
+raw3 Nested 0 1.4836402153217687e-06 0.0 4.95560238400472e-08
+raw3 SplitHard 0 3.946810376742604e-06 0.0 3.336650137297781e-07
+raw3 QuietHard 0 6.196580830675202e-06 0.0 2.579849525709277e-07
+raw3 HybridSplitHard 0 4.2897451055790015e-06 0.0 3.80468501856579e-07
+raw3 HybridQuietSoft 0 3.7265228223226643e-06 0.0 2.09524445411724e-07
+bridge Quartet 0 1.5920237075306432e-06 0.0 9.314624969669616e-07
+bridge Compact 0 2.5781632198018656e-06 0.0 4.4295786534309656e-06
+bridge Nested 0 2.0057758107761003e-06 0.0 1.2652520278017e-07
+bridge SplitHard 0 3.8036641214489464e-06 0.0 2.6456992880952157e-06
+bridge QuietHard 0 5.586904451515551e-06 0.0 3.79949782436384e-06
+bridge HybridSplitHard 0 4.4949207900213395e-06 0.0 3.5403206579687208e-06
+bridge HybridQuietSoft 0 2.393791465937767e-06 0.0 3.1230185937869415e-06

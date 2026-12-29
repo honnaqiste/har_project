@@ -1,0 +1,7 @@
+cache/
+.ruff_cache/
+__pycache__/
+.DS_Store
+.core/
+.nets/
+.print/

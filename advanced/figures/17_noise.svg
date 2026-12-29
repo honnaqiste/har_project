@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flex_Far 在两种传感器受扰时的坐站误判率" viewBox="0 0 1000 329" width="1000" height="329" font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>Flex_Far 在两种传感器受扰时的坐站误判率</title>
+<rect x="0" y="0" width="1000" height="329" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="5" y="83" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">无扰动</text>
+<text x="5" y="134" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">仅加速度计</text>
+<text x="5" y="185" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">仅陀螺仪</text>
+<text x="5" y="236" font-size="18" fill="#1b2229" font-weight="400" text-anchor="start">两者同时</text>
+<text x="5" y="25" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">Flex_Far</text>
+<text x="130" y="25" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">a</text>
+<text x="159" y="25" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">静坐误判为站立（每次 1,090 窗）</text>
+<line x1="139" y1="258" x2="457" y2="258" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="139" y1="48" x2="139" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="139" y1="258" x2="139" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="139" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="184.429" y1="48" x2="184.429" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="184.429" y1="258" x2="184.429" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="184.429" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">5</text>
+<line x1="229.857" y1="48" x2="229.857" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="229.857" y1="258" x2="229.857" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="229.857" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">10</text>
+<line x1="275.286" y1="48" x2="275.286" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="275.286" y1="258" x2="275.286" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="275.286" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">15</text>
+<line x1="320.714" y1="48" x2="320.714" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="320.714" y1="258" x2="320.714" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="320.714" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">20</text>
+<line x1="366.143" y1="48" x2="366.143" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="366.143" y1="258" x2="366.143" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="366.143" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">25</text>
+<line x1="411.571" y1="48" x2="411.571" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="411.571" y1="258" x2="411.571" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="411.571" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">30</text>
+<line x1="457" y1="48" x2="457" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="457" y1="258" x2="457" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="457" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">35</text>
+<text x="298" y="317" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">误判率（%）</text>
+<rect x="139" y="68" width="20.0052" height="18" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="549" y="83" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">2.20%</text>
+<rect x="139" y="119" width="5.41809" height="18" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="549" y="134" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">0.60%</text>
+<rect x="139" y="170" width="192.134" height="18" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="549" y="185" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">21.15%</text>
+<rect x="139" y="221" width="14.5872" height="18" fill="#14649B" stroke="none" stroke-width="1.2"/>
+<text x="549" y="236" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">1.61%</text>
+<text x="567" y="25" font-size="23" fill="#1b2229" font-weight="700" text-anchor="start">b</text>
+<text x="596" y="25" font-size="19" fill="#1b2229" font-weight="700" text-anchor="start">站立误判为静坐（每次 1,193 窗）</text>
+<line x1="576" y1="258" x2="894" y2="258" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="576" y1="48" x2="576" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="576" y1="258" x2="576" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="576" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">0</text>
+<line x1="621.429" y1="48" x2="621.429" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="621.429" y1="258" x2="621.429" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="621.429" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">5</text>
+<line x1="666.857" y1="48" x2="666.857" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="666.857" y1="258" x2="666.857" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="666.857" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">10</text>
+<line x1="712.286" y1="48" x2="712.286" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="712.286" y1="258" x2="712.286" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="712.286" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">15</text>
+<line x1="757.714" y1="48" x2="757.714" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="757.714" y1="258" x2="757.714" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="757.714" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">20</text>
+<line x1="803.143" y1="48" x2="803.143" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="803.143" y1="258" x2="803.143" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="803.143" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">25</text>
+<line x1="848.571" y1="48" x2="848.571" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="848.571" y1="258" x2="848.571" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="848.571" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">30</text>
+<line x1="894" y1="48" x2="894" y2="257" stroke="#dce1e5" stroke-width="1" stroke-dasharray="none"/>
+<line x1="894" y1="258" x2="894" y2="264" stroke="#1b2229" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="894" y="285" font-size="17" fill="#1b2229" font-weight="400" text-anchor="middle">35</text>
+<text x="735" y="317" font-size="18" fill="#1b2229" font-weight="400" text-anchor="middle">误判率（%）</text>
+<rect x="576" y="68" width="18.2781" height="18" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="986" y="83" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">2.01%</text>
+<rect x="576" y="119" width="169.453" height="18" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="986" y="134" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">18.65%</text>
+<rect x="576" y="170" width="30.4634" height="18" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="986" y="185" font-size="18" fill="#1b2229" font-weight="400" text-anchor="end">3.35%</text>
+<rect x="576" y="221" width="295.495" height="18" fill="#B24A21" stroke="none" stroke-width="1.2"/>
+<text x="986" y="236" font-size="18" fill="#1b2229" font-weight="700" text-anchor="end">32.52%</text>
+</svg>

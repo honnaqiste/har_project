@@ -1,0 +1,18 @@
+>> -m unittest discover -s tests -v
+test_fault_routes (test_methods.Extra.test_fault_routes) ... ok
+test_person_distance (test_methods.Extra.test_person_distance) ... ok
+test_coverage (test_methods.Tests.test_coverage) ... ok
+test_macro (test_methods.Tests.test_macro) ... ok
+test_majority (test_methods.Tests.test_majority) ... ok
+test_perfect (test_methods.Tests.test_perfect) ... ok
+test_perturb (test_methods.Tests.test_perturb) ... ok
+test_rotation (test_methods.Tests.test_rotation) ... ok
+test_signals (test_methods.Tests.test_signals) ... ok
+test_temperatures (test_methods.Tests.test_temperatures) ... ok
+test_tied_risk (test_methods.Tests.test_tied_risk) ... ok
+test_windows (test_methods.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.012s
+
+OK

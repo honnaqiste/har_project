@@ -1,0 +1,16 @@
+> python -m unittest discover -s tests -v
+test_boundary (test_contract.Contract.test_boundary) ... ok
+test_common_rotation (test_contract.Contract.test_common_rotation) ... ok
+test_context (test_contract.Contract.test_context) ... ok
+test_counts (test_contract.Contract.test_counts) ... ok
+test_groups (test_contract.Contract.test_groups) ... ok
+test_identity (test_contract.Contract.test_identity) ... ok
+test_one (test_contract.Contract.test_one) ... ok
+test_pairs (test_contract.Contract.test_pairs) ... ok
+test_route (test_contract.Contract.test_route) ... ok
+test_width (test_contract.Contract.test_width) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.057s
+
+OK
